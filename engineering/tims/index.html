@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TIMS (Trumpet Instrument: MIDI Synthesizer) | Anthony Rizvanov</title>
-    <meta name="description" content="TIMS (Trumpet Instrument: MIDI Synthesizer), a breath-controlled MIDI trumpet synthesizer: nine documented prototype stages since July 2024 and a four-board Teensy 4.1 professional design.">
+    <meta name="description" content="TIMS (Trumpet Instrument: MIDI Synthesizer): nine documented prototype stages since July 2024 and a four-board Teensy 4.1 Mk.1 hardware architecture.">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://www.rizvanovcreation.com/engineering/tims/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="TIMS (Trumpet Instrument: MIDI Synthesizer) | Anthony Rizvanov">
-    <meta property="og:description" content="TIMS (Trumpet Instrument: MIDI Synthesizer), a breath-controlled MIDI trumpet synthesizer: nine documented prototype stages since July 2024 and a four-board Teensy 4.1 professional design.">
+    <meta property="og:description" content="TIMS (Trumpet Instrument: MIDI Synthesizer): nine documented prototype stages since July 2024 and a four-board Teensy 4.1 Mk.1 hardware architecture.">
     <meta property="og:url" content="https://www.rizvanovcreation.com/engineering/tims/">
-    <meta property="og:image" content="https://www.rizvanovcreation.com/engineering/media/tini-motherboard-hero.jpg">
+    <meta property="og:image" content="https://www.rizvanovcreation.com/engineering/media/photos/trumpet-06-nautilus.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../../about-me/mainpageIMG/RZVsymbolONLY.png">
     <link rel="preload" href="../../about-me/fonts/bodoni-moda.woff" as="font" type="font/woff" crossorigin>
@@ -34,7 +34,10 @@
             <a href="../#contact">Contact</a>
             </nav>
             <span class="nav-sep" aria-hidden="true"></span>
-            <a class="nav-feature" href="../../about-me/">Full portfolio</a>
+            <div class="nav-feature-group">
+                <a class="nav-feature" href="../../about-me/industry-tools/">Industry tools</a>
+                <a class="nav-feature" href="../../about-me/">Full portfolio</a>
+            </div>
         </div>
     </header>
 
@@ -45,7 +48,7 @@
             <h1 class="metal">TIMS</h1>
             <p class="hero-sub">Trumpet Instrument: MIDI Synthesizer</p>
             <p class="lede">A MIDI wind controller and standalone synthesizer meant to play like a real trumpet: breath sets the dynamics, three valves transpose and the lips choose the partial. I play jazz trumpet professionally, so the target is an instrument I would perform on.</p>
-            <p class="status-strip"><b>Status:</b> 9 prototype stages built, 3 worked. Professional four-board version designed, not yet fabricated.</p>
+            <p class="status-strip"><b>Status:</b> 9 prototype stages built, 3 worked. Four-board Mk.1 system architecture, requirements, and switch characterization complete; KiCad schematic capture and PCB layout not yet started. Nothing fabricated.</p>
             <div class="video-grid single">
                 <figure class="video" data-code="M5" data-title="TIMS Stage 06: Sine Patch, Double-Tongued Articulation">
                     <figcaption>Stage 06 breath prototype on a sine patch, double tonguing, April 2025.</figcaption>
@@ -207,20 +210,20 @@
 
         <section class="block">
             <h2>Professional Version (Mk.1)</h2>
-            <p class="block-sub">Handheld professional model &middot; designed &middot; not fabricated</p>
-            <p>The professional version is built around a Teensy 4.1 with an SGTL5000 audio adaptor. One processor hosts MIDI, synthesizes the audio and reads every breath, lip and valve sensor. Outputs: 5-pin DIN MIDI, USB-MIDI, headphone and line out. Power comes in at 9 V over USB-C Power Delivery and steps down to 5 V and 3.3 V.</p>
+            <p class="block-sub">Handheld professional model &middot; architecture defined &middot; PCBs not yet started</p>
+            <p>The planned professional version is architected around a Teensy 4.1 with an SGTL5000 audio adaptor. One processor hosts MIDI, synthesizes the audio and reads every breath, lip and valve sensor. Outputs: 5-pin DIN MIDI, USB-MIDI, headphone and line out. Power comes in at 9 V over USB-C Power Delivery and steps down to 5 V and 3.3 V.</p>
             <div class="table-wrap">
                 <table class="spec-table">
-                    <thead><tr><th>Board</th><th>Status</th></tr></thead>
+                    <thead><tr><th>Board</th><th>Role</th><th>Status</th></tr></thead>
                     <tbody>
-                        <tr><td>A &middot; Main</td><td>Schematic complete</td></tr>
-                        <tr><td>B &middot; Mouthpiece</td><td>Schematic complete</td></tr>
-                        <tr><td>C &middot; Valves</td><td>Schematic complete</td></tr>
-                        <tr><td>D &middot; Control panel</td><td>Layout complete</td></tr>
+                        <tr><td>A-Main</td><td>9 V USB-C PD input, 5 V / 3.3 V rails, Teensy 4.1 + SGTL5000 audio adaptor, MIDI DIN, audio jacks, expansion port</td><td>Architecture, part selection &amp; project scaffolding complete; schematic &amp; PCB layout not yet started</td></tr>
+                        <tr><td>B-Mouthpiece</td><td>Analog 0&ndash;5 psi breath sensor, piezo lip-buzz preamp, interdigitated lip-force FSR</td><td>Architecture, part selection &amp; project scaffolding complete; schematic &amp; PCB layout not yet started</td></tr>
+                        <tr><td>C-Valves</td><td>Three linear Hall-effect sensors reading valve stem magnets (half-valve capable)</td><td>Architecture, part selection &amp; project scaffolding complete; schematic &amp; PCB layout not yet started</td></tr>
+                        <tr><td>D-ControlPanel</td><td>1.3&Prime; I&sup2;C OLED, rotary encoder, buttons, characterized 5-pin flick switch (CCR-001), slide pots, 8 SK6812 LEDs</td><td>Architecture, switch report &amp; project scaffolding complete; schematic &amp; PCB layout not yet started</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p>All four are 2-layer boards. Netlists and the BOM are complete; nothing has been fabricated. Three smaller models are planned for other players and price points, from a desktop version to a handheld intermediate and advanced model.</p>
+            <p>All four boards are planned as 2-layer PCBs; nothing has been routed or fabricated yet. Three smaller models are also scoped for other players and price points, from a desktop version to handheld intermediate and advanced models.</p>
         </section>
 
         <section class="block">
@@ -250,6 +253,7 @@
             <p>&copy; 2026 Anthony Rizvanov &nbsp;&nbsp;<a href="mailto:anthony@rizvanovcreation.com">anthony@rizvanovcreation.com</a></p>
             <nav aria-label="Footer">
                 <a href="../">Engineering overview</a>
+                <a href="../../about-me/industry-tools/">Industry tools</a>
                 <a href="https://www.linkedin.com/in/anthony-rizvanov-bb935229b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="../../about-me/">Full portfolio</a>
             </nav>

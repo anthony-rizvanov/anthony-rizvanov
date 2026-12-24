@@ -49,3 +49,13 @@
         table.classList.add("stacked");
     });
 })();
+
+/* Re-sync carousels inside collapsible board drawers once opened. */
+(function () {
+    "use strict";
+    Array.prototype.forEach.call(document.querySelectorAll("details.board-drawer"), function (drawer) {
+        drawer.addEventListener("toggle", function () {
+            if (drawer.open) { window.dispatchEvent(new Event("resize")); }
+        });
+    });
+})();

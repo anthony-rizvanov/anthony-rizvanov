@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TINI: Tonal Intervallic Net Instrument | Anthony Rizvanov</title>
-    <meta name="description" content="TINI, a pressure-sensitive Tonnetz grid MIDI instrument: three interleaved Tonnetz grids in one 288-cell surface, twelve documented prototype stages, and a four-board professional design in KiCad.">
+    <meta name="description" content="TINI, a pressure-sensitive Tonnetz grid MIDI instrument: three interleaved 12x8 Tonnetz grids in one 288-cell surface, twelve documented prototype stages, and a five-board Rev1/Rev2 KiCad design.">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://www.rizvanovcreation.com/engineering/tini/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="TINI: Tonal Intervallic Net Instrument | Anthony Rizvanov">
-    <meta property="og:description" content="TINI, a pressure-sensitive Tonnetz grid MIDI instrument: three interleaved Tonnetz grids in one 288-cell surface, twelve documented prototype stages, and a four-board professional design in KiCad.">
+    <meta property="og:description" content="TINI, a pressure-sensitive Tonnetz grid MIDI instrument: three interleaved 12x8 Tonnetz grids in one 288-cell surface, twelve documented prototype stages, and a five-board Rev1/Rev2 KiCad design.">
     <meta property="og:url" content="https://www.rizvanovcreation.com/engineering/tini/">
-    <meta property="og:image" content="https://www.rizvanovcreation.com/engineering/media/tini-motherboard-hero.jpg">
+    <meta property="og:image" content="https://www.rizvanovcreation.com/engineering/media/tini/rev2/02-motherboard/3d/02-mtb-view-1.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../../about-me/mainpageIMG/RZVsymbolONLY.png">
     <link rel="preload" href="../../about-me/fonts/bodoni-moda.woff" as="font" type="font/woff" crossorigin>
@@ -34,7 +34,10 @@
             <a href="../#contact">Contact</a>
             </nav>
             <span class="nav-sep" aria-hidden="true"></span>
-            <a class="nav-feature" href="../../about-me/">Full portfolio</a>
+            <div class="nav-feature-group">
+                <a class="nav-feature" href="../../about-me/industry-tools/">Industry tools</a>
+                <a class="nav-feature" href="../../about-me/">Full portfolio</a>
+            </div>
         </div>
     </header>
 
@@ -45,7 +48,7 @@
             <h1 class="metal">TINI</h1>
             <p class="hero-sub">Tonal Intervallic Net Instrument</p>
             <p class="lede">A grid instrument laid out as a Tonnetz. Each cell is a note and each direction on the grid is a fixed interval, so a chord or a scale is a shape you can hold under your fingers. I've built and played twelve physical prototypes; the professional version is in design in KiCad.</p>
-            <p class="status-strip"><b>Status:</b> 12 prototype stages built, 4 worked. Professional 36 &times; 24 version in design. Nothing fabricated yet.</p>
+            <p class="status-strip"><b>Status:</b> 12 prototype stages built, 4 worked. Complete five-board Rev1 baseline archived below; Rev2 active (01_Power and 6-layer 02_Motherboard at 0 DRC errors, 0 warnings, simulations complete). Nothing fabricated yet.</p>
         </header>
 
         <section class="block">
@@ -90,8 +93,9 @@
         </section>
 
         <section class="block">
-            <h2>Reading 288 Cells</h2>
-            <p>The 36 &times; 24 lattice is the instrument's note layout. Electrically, the 24 rows are grouped in threes, so only 8 row lines have to be driven, and each of the 36 columns is read on its own: 36 sense channels &times; 8 row drives gives 288 readings per scan. 96 addressable RGB LEDs sit in the Primary cells.</p>
+            <h2>Reading 288 Cells &amp; LED Architecture</h2>
+            <p>The 36 &times; 24 lattice is the instrument's note layout &mdash; three interleaved 12 &times; 8 Tonnetz matrices totaling 288 individual FSR cells (96 Primary, 96 Secondary, and 96 Tertiary dumbbells). Electrically, the 24 logical rows are grouped in threes, so only 8 row lines have to be driven, and each of the 36 columns is read on its own: 36 sense channels &times; 8 row drives gives 288 readings per scan.</p>
+            <p>Across the five Rev2 boards, the system uses <b>417 addressable SK6812 RGB LEDs</b> and <b>69 non-addressable indicator LEDs</b> (486 LEDs total): 384 reverse-mount SK6812MINI-E LEDs on <code>05_Sensor-Plate</code> (96 in Primary centers, 96 in Secondary centers, and 192 in Tertiary dumbbells &mdash; one in each circle of the dumbbell), 12 SK6812 + 50 non-addressable level/preset indicators on <code>03_Daughterboard</code>, 21 SK6812 + 16 non-addressable indicators on <code>04_Auxiliary</code>, 2 status LEDs on <code>02_Motherboard</code>, and 1 power-on status LED on <code>01_Power</code>. Although Rev2 populates 417 addressable LEDs rather than a full 36 &times; 24 = 864 grid, <code>01_Power</code> was intentionally engineered with worst-case headroom for the earlier 864-LED current budget.</p>
             <figure class="scan-diagram">
 <svg viewBox="0 0 900 400" role="img" aria-labelledby="scan-title scan-desc" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif">
 <title id="scan-title">How TINI reads 288 cells</title>
@@ -349,16 +353,16 @@
                 <div>
                     <h3>First PCB routing attempts</h3>
                     <span class="tag ">Discontinued</span>
-                    <p>A single 12 &times; 8 board, a 64 &times; 32 base-board concept and routing for the 36 &times; 24 play-surface connectors. Sensors, microcontroller and power on one board left too little routing room, so the design split into four boards.</p>
+                    <p>A single 12 &times; 8 board, a 64 &times; 32 base-board concept and routing for the 36 &times; 24 play-surface connectors. Sensors, microcontroller and power on one board left too little routing room, so the design split across dedicated boards.</p>
 
                 </div>
             </li>
             <li class="stage">
                 <div><span class="stage-num">13</span><span class="stage-date">Jun 2026 &ndash; now</span></div>
                 <div>
-                    <h3>Professional 36 &times; 24 version</h3>
+                    <h3>Professional 36 &times; 24 version (Rev1 &rarr; Rev2)</h3>
                     <span class="tag design">In design</span>
-                    <p>The four-board professional instrument below, in KiCad.</p>
+                    <p>The five-board professional instrument below, in KiCad: complete Rev1 baseline followed by the evolving Rev2 architecture.</p>
 
                 </div>
             </li>
@@ -431,31 +435,239 @@
             </div>
         </section>
 
-        <section class="block">
-            <h2>Professional Version: Four Boards</h2>
-            <p class="block-sub">36 &times; 24 &middot; in design in KiCad &middot; not fabricated</p>
+        <section class="block" id="rev2">
+            <h2>Rev2: Active Five-Board Design</h2>
+            <p class="block-sub">36 &times; 24 &middot; evolving in KiCad &middot; December 2026 &middot; not yet fabricated</p>
+            <p>Rev2 refines the complete five-board Rev1 baseline with cleaner board naming, a streamlined 6-layer motherboard (215 &times; 85 mm, down from the earlier 8-layer concept), and full DRC and simulation verification ahead of first-article fabrication.</p>
             <div class="table-wrap">
                 <table class="spec-table">
-                    <thead><tr><th>Board</th><th>What it is</th><th>Status</th></tr></thead>
+                    <thead><tr><th>Board</th><th>Role &amp; key specs</th><th>Rev2 status</th></tr></thead>
                     <tbody>
-                        <tr><td>C &middot; Motherboard</td><td>8 copper layers, 250 &times; 155 mm. STM32G474 microcontroller reading 36 analog sense channels; USB-C, 5-pin DIN MIDI, sustain-pedal jack, rotary encoder and a debug header.</td><td>Schematic complete. Layout in final routing.</td></tr>
-                        <tr><td>B &middot; Sensor plate</td><td>6 copper layers, 400 &times; 380 mm. 288 custom interdigitated pressure cells in three interleaved 12 &times; 8 grids, and 96 reverse-mount SK6812 RGB LEDs.</td><td>Schematic complete. Layout drawn; design-rule check not yet run.</td></tr>
-                        <tr><td>A &middot; Power</td><td>12 V input stage with protection and a buck converter.</td><td>Drafted inside the motherboard file; being split into its own board.</td></tr>
-                        <tr><td>D &middot; Auxiliary</td><td>Peripheral sub-board; its connector is already placed on the motherboard.</td><td>Not started.</td></tr>
+                        <tr><td>01_Power</td><td>Isolated 12 V input, protection, dual buck regulation, LED data buffering, and test points; sized with worst-case headroom for the earlier 864-LED current budget. 1 status indicator LED.</td><td>0 DRC errors, 0 warnings, simulations complete; awaiting fabrication outputs.</td></tr>
+                        <tr><td>02_Motherboard</td><td>6 copper layers (F.Cu, In1 GND1, In2 SIG, In3 GND2, In4 PWR, B.Cu), 215 &times; 85 mm. STM32G474 reading 36 analog sense channels; USB-C, MIDI IN/OUT, stereo Line Out, Aux Out, Sustain &amp; Expression jacks, SWD header. 2 status LEDs.</td><td>0 DRC errors, 0 warnings, simulations complete; awaiting fabrication outputs.</td></tr>
+                        <tr><td>03_Daughterboard</td><td>Front-panel synthesis &amp; control interface (3 oscillator faders, master volume, 12 rotary knobs, preset bank, display). 12 SK6812 + 50 non-addressable LEDs.</td><td>Placement finished; routing and board setup pending.</td></tr>
+                        <tr><td>04_Auxiliary</td><td>Left-edge pitch mod / pitch bend touch strip, transpose &amp; octave indicators, matrix sense toggles. 21 SK6812 + 16 non-addressable LEDs.</td><td>Placement and preliminary unchecked routing complete.</td></tr>
+                        <tr><td>05_Sensor-Plate</td><td>6 copper layers, 400 &times; 380 mm. 288 interleaved custom FSR cells (three 12 &times; 8 Tonnetz grids) and 384 reverse-mount SK6812MINI-E LEDs.</td><td>Currently at Rev1 progress; Rev2 update next.</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="figure-pair">
                 <figure class="figure">
-                    <img src="../media/tini-motherboard-hero.jpg" alt="3D view of the TINI motherboard and the drafted power board" loading="lazy" decoding="async">
-                    <figcaption>Motherboard 3D view, with the power board drafted alongside it (upper right) until it moves to its own project.</figcaption>
+                    <img src="../media/tini/rev2/02-motherboard/3d/02-mtb-view-1.png" alt="3D KiCad render of TINI Rev2 02_Motherboard" loading="lazy" decoding="async">
+                    <figcaption>Rev2 02_Motherboard (6 layers, 215 &times; 85 mm): 0 DRC errors, 0 warnings, simulations complete. Not yet fabricated.</figcaption>
                 </figure>
                 <figure class="figure">
-                    <img src="../media/tini-motherboard-layout.jpg" alt="KiCad copper layout of the TINI motherboard with all layers shown" loading="lazy" decoding="async">
-                    <figcaption>Copper layout, all layers shown. Final routing in progress.</figcaption>
+                    <img src="../media/tini/rev2/01-power/3d/01-pwr-view-1.png" alt="3D KiCad render of TINI Rev2 01_Power" loading="lazy" decoding="async">
+                    <figcaption>Rev2 01_Power: isolated power distribution &amp; LED buffering board with 0 DRC errors and 0 warnings. Not yet fabricated.</figcaption>
                 </figure>
             </div>
+
+            <div class="board-drawers">
+                <details class="board-drawer" open>
+                    <summary>
+                        <span class="drawer-title">Rev2 &middot; 02_Motherboard</span>
+                        <span class="drawer-meta">6 layers &middot; 215 &times; 85 mm &middot; 4 3D renders &middot; 11 layer views</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev2 02_Motherboard 3D and copper layer views">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/3d/02-mtb-birds-eye-view.png" alt="Rev2 02_Motherboard 3D top view" loading="lazy" decoding="async"><figcaption>3D render: bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/3d/02-mtb-view-1.png" alt="Rev2 02_Motherboard 3D isometric view 1" loading="lazy" decoding="async"><figcaption>3D render: front-right isometric view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/3d/02-mtb-view-2.png" alt="Rev2 02_Motherboard 3D angle view 2" loading="lazy" decoding="async"><figcaption>3D render: angle view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/3d/02-mtb-view-3.png" alt="Rev2 02_Motherboard 3D angle view 3" loading="lazy" decoding="async"><figcaption>3D render: angle view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-all-zones-filled.png" alt="Rev2 02_Motherboard all 6 copper layers with zones filled" loading="lazy" decoding="async"><figcaption>Copper layout: all 6 layers, zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-nofill-all-layers.png" alt="Rev2 02_Motherboard all 6 copper layers without zone fill" loading="lazy" decoding="async"><figcaption>Copper layout: all layers, unfilled trace view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-f-cu.png" alt="Rev2 02_Motherboard F.Cu routing" loading="lazy" decoding="async"><figcaption>Layer 1 (F.Cu): top routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-f-cu.png" alt="Rev2 02_Motherboard F.Cu zone fill" loading="lazy" decoding="async"><figcaption>Layer 1 (F.Cu): zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-in1-cu-gnd1.png" alt="Rev2 02_Motherboard In1.Cu GND1 plane" loading="lazy" decoding="async"><figcaption>Layer 2 (In1.Cu): GND1 reference plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-in2-cu-sig.png" alt="Rev2 02_Motherboard In2.Cu signal routing" loading="lazy" decoding="async"><figcaption>Layer 3 (In2.Cu): internal signal routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-in2-cu-sig.png" alt="Rev2 02_Motherboard In2.Cu with zones filled" loading="lazy" decoding="async"><figcaption>Layer 3 (In2.Cu): internal signal layer with copper fill.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-in3-cu-gnd2.png" alt="Rev2 02_Motherboard In3.Cu GND2 plane" loading="lazy" decoding="async"><figcaption>Layer 4 (In3.Cu): GND2 reference plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-in4-cu-pwr.png" alt="Rev2 02_Motherboard In4.Cu power plane" loading="lazy" decoding="async"><figcaption>Layer 5 (In4.Cu): power distribution plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-b-cu.png" alt="Rev2 02_Motherboard B.Cu routing" loading="lazy" decoding="async"><figcaption>Layer 6 (B.Cu): bottom routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/02-motherboard/board/02-mtb-zonefill-b-cu.png" alt="Rev2 02_Motherboard B.Cu zone fill" loading="lazy" decoding="async"><figcaption>Layer 6 (B.Cu): zones filled.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev2 &middot; 01_Power</span>
+                        <span class="drawer-meta">0 DRC errors &amp; warnings &middot; 4 3D renders &middot; 8 layer views &middot; Board PDF</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev2 01_Power 3D and copper layer views">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/3d/01-pwr-birds-eye-view.png" alt="Rev2 01_Power 3D top view" loading="lazy" decoding="async"><figcaption>3D render: bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/3d/01-pwr-view-1.png" alt="Rev2 01_Power 3D isometric view 1" loading="lazy" decoding="async"><figcaption>3D render: angle view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/3d/01-pwr-view-2.png" alt="Rev2 01_Power 3D angle view 2" loading="lazy" decoding="async"><figcaption>3D render: angle view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/3d/01-pwr-view-3.png" alt="Rev2 01_Power 3D angle view 3" loading="lazy" decoding="async"><figcaption>3D render: angle view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-zonesfilled-all-layers.png" alt="Rev2 01_Power all layers with zones filled" loading="lazy" decoding="async"><figcaption>Copper layout: all layers, zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-no-fill-all-layers.png" alt="Rev2 01_Power all layers unfilled" loading="lazy" decoding="async"><figcaption>Copper layout: all layers, unfilled trace view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-f-cu.png" alt="Rev2 01_Power F.Cu routing" loading="lazy" decoding="async"><figcaption>F.Cu: top routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-zone-f-cu.png" alt="Rev2 01_Power F.Cu zone fill" loading="lazy" decoding="async"><figcaption>F.Cu: zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-zone-gnd.png" alt="Rev2 01_Power GND plane" loading="lazy" decoding="async"><figcaption>Internal GND plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-zone-pwr.png" alt="Rev2 01_Power PWR plane" loading="lazy" decoding="async"><figcaption>Internal power plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-b-cu.png" alt="Rev2 01_Power B.Cu routing" loading="lazy" decoding="async"><figcaption>B.Cu: bottom routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/01-power/board/01-pwr-zone-b-cu.png" alt="Rev2 01_Power B.Cu zone fill" loading="lazy" decoding="async"><figcaption>B.Cu: zones filled.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Exports:</span>
+                            <a class="text-link" href="../media/tini/rev2/01-power/plots/tini-rev2-01-power.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
             <p>TINI is planned as a product line for different players and price points: an 8 &times; 8 educational grid, a 16 &times; 24 intermediate version and this 36 &times; 24 professional instrument.</p>
+        </section>
+
+        <section class="block" id="rev1">
+            <h2>Rev1: Complete Five-Board Baseline</h2>
+            <p class="block-sub">Archived first revision across all five boards &middot; 3D renders, copper views, board PDFs &amp; schematic SVGs</p>
+            <p>Before moving into Rev2, all five boards of the first full KiCad revision (then named <code>01_Power</code>, <code>02_Motherboard</code>, <code>03_Aux</code>, <code>04_TouchStrip</code>, and <code>05_Sensor</code>) were exported in full so the design evolution from Rev1 to Rev2 can be inspected side by side.</p>
+            <div class="board-drawers">
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev1 &middot; 01_Power</span>
+                        <span class="drawer-meta">4 3D renders &middot; 1 board image &middot; Board PDF &middot; Schematic SVG</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev1 01_Power gallery">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/01-power/3d/01-pwr-birds-eye-view.png" alt="Rev1 01_Power 3D top view" loading="lazy" decoding="async"><figcaption>Rev1 01_Power: 3D bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/01-power/3d/01-pwr-view-1.png" alt="Rev1 01_Power 3D view 1" loading="lazy" decoding="async"><figcaption>Rev1 01_Power: 3D view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/01-power/3d/01-pwr-view-2.png" alt="Rev1 01_Power 3D view 2" loading="lazy" decoding="async"><figcaption>Rev1 01_Power: 3D view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/01-power/3d/01-pwr-view-3.png" alt="Rev1 01_Power 3D view 3" loading="lazy" decoding="async"><figcaption>Rev1 01_Power: 3D view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/01-power/board/01-pwr-no-routing-no-zones.png" alt="Rev1 01_Power placement layout" loading="lazy" decoding="async"><figcaption>Rev1 01_Power: initial placement before Rev2 routing.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Rev1 exports:</span>
+                            <a class="text-link" href="../media/tini/rev1/01-power/plots/tini-power.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                            <a class="text-link" href="../media/tini/rev1/01-power/plots/tini-power.svg" target="_blank" rel="noopener noreferrer">Schematic (SVG)</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev1 &middot; 02_Motherboard</span>
+                        <span class="drawer-meta">4 3D renders &middot; 5 copper views &middot; Board PDF &middot; Schematic SVG</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev1 02_Motherboard gallery">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/3d/02-mtb-birds-eye-view.png" alt="Rev1 02_Motherboard 3D top view" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: 3D bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/3d/02-mtb-view-1.png" alt="Rev1 02_Motherboard 3D view 1" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: 3D view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/3d/02-mtb-view-2.png" alt="Rev1 02_Motherboard 3D view 2" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: 3D view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/3d/02-mtb-view-3.png" alt="Rev1 02_Motherboard 3D view 3" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: 3D view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/board/02-mtb-zone-fill.png" alt="Rev1 02_Motherboard zones filled" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: all layers, zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/board/02-mtb-no-zone-fill.png" alt="Rev1 02_Motherboard unfilled" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: all layers, unfilled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/board/02-mtb-f-cu.png" alt="Rev1 02_Motherboard F.Cu" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: F.Cu.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/board/02-mtb-in3-sig.png" alt="Rev1 02_Motherboard In3 signal layer" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: internal signal layer.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/02-motherboard/board/02-mtb-b-cu.png" alt="Rev1 02_Motherboard B.Cu" loading="lazy" decoding="async"><figcaption>Rev1 02_Motherboard: B.Cu.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Rev1 exports:</span>
+                            <a class="text-link" href="../media/tini/rev1/02-motherboard/plots/tini-motherboard.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                            <a class="text-link" href="../media/tini/rev1/02-motherboard/plots/tini-motherboard.svg" target="_blank" rel="noopener noreferrer">Schematic (SVG)</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev1 &middot; 03_Aux (renamed 03_Daughterboard in Rev2)</span>
+                        <span class="drawer-meta">4 3D renders &middot; 1 board image &middot; Board PDF &middot; Schematic SVG</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev1 03_Aux gallery">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/03-aux/3d/03-aux-birds-eye-view.png" alt="Rev1 03_Aux 3D top view" loading="lazy" decoding="async"><figcaption>Rev1 03_Aux (Daughterboard): 3D bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/03-aux/3d/03-aux-view-1.png" alt="Rev1 03_Aux 3D view 1" loading="lazy" decoding="async"><figcaption>Rev1 03_Aux: 3D view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/03-aux/3d/03-aux-view-2.png" alt="Rev1 03_Aux 3D view 2" loading="lazy" decoding="async"><figcaption>Rev1 03_Aux: 3D view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/03-aux/3d/03-aux-view-3.png" alt="Rev1 03_Aux 3D view 3" loading="lazy" decoding="async"><figcaption>Rev1 03_Aux: 3D view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/03-aux/board/03-aux-no-routing-no-zones.png" alt="Rev1 03_Aux placement layout" loading="lazy" decoding="async"><figcaption>Rev1 03_Aux: component placement layout.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Rev1 exports:</span>
+                            <a class="text-link" href="../media/tini/rev1/03-aux/plots/tini-aux.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                            <a class="text-link" href="../media/tini/rev1/03-aux/plots/tini-aux.svg" target="_blank" rel="noopener noreferrer">Schematic (SVG)</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev1 &middot; 04_TouchStrip (renamed 04_Auxiliary in Rev2)</span>
+                        <span class="drawer-meta">4 3D renders &middot; 4 copper views &middot; Board PDF &middot; Schematic SVG</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev1 04_TouchStrip gallery">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/3d/04-tsr-birds-eye-view.png" alt="Rev1 04_TouchStrip 3D top view" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip (Auxiliary): 3D bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/3d/04-tsr-view-1.png" alt="Rev1 04_TouchStrip 3D view 1" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: 3D view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/3d/04-tsr-view-2.png" alt="Rev1 04_TouchStrip 3D view 2" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: 3D view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/3d/04-tsr-view-3.png" alt="Rev1 04_TouchStrip 3D view 3" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: 3D view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/board/04-tsr-zones-filled.png" alt="Rev1 04_TouchStrip zones filled" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/board/04-tsr-not-filled.png" alt="Rev1 04_TouchStrip unfilled" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: unfilled trace view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/board/04-tsr-f-cu.png" alt="Rev1 04_TouchStrip F.Cu" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: F.Cu.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/04-touchstrip/board/04-tsr-b-cu.png" alt="Rev1 04_TouchStrip B.Cu" loading="lazy" decoding="async"><figcaption>Rev1 04_TouchStrip: B.Cu.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Rev1 exports:</span>
+                            <a class="text-link" href="../media/tini/rev1/04-touchstrip/plots/tini-touchstrip.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                            <a class="text-link" href="../media/tini/rev1/04-touchstrip/plots/tini-touchstrip.svg" target="_blank" rel="noopener noreferrer">Schematic (SVG)</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev1 &middot; 05_Sensor (05_Sensor-Plate)</span>
+                        <span class="drawer-meta">4 3D renders &middot; 5 copper views &middot; Board PDF &middot; Schematic SVG</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev1 05_Sensor gallery">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/3d/05-sen-birds-eye-view.png" alt="Rev1 05_Sensor 3D top view showing all 288 FSR cells" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: 3D bird&rsquo;s-eye view of the 288-cell interleaved Tonnetz play surface.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/3d/05-sen-view-1.png" alt="Rev1 05_Sensor 3D view 1" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: 3D view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/3d/05-sen-view-2.png" alt="Rev1 05_Sensor 3D view 2" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: 3D view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/3d/05-sen-view-4.png" alt="Rev1 05_Sensor 3D view 4" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: 3D view 4.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/board/05-sen-all.png" alt="Rev1 05_Sensor all copper layers" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: all 6 copper layers.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/board/05-sen-f-cu.png" alt="Rev1 05_Sensor F.Cu" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: F.Cu.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/board/05-sen-in2-cu.png" alt="Rev1 05_Sensor In2.Cu" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: In2.Cu.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/board/05-sen-in4-cu.png" alt="Rev1 05_Sensor In4.Cu" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: In4.Cu.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev1/05-sensor/board/05-sen-b-cu.png" alt="Rev1 05_Sensor B.Cu" loading="lazy" decoding="async"><figcaption>Rev1 05_Sensor: B.Cu.</figcaption></figure></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="plot-links">
+                            <span class="plot-label">Rev1 exports:</span>
+                            <a class="text-link" href="../media/tini/rev1/05-sensor/plots/05-sensor.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                            <a class="text-link" href="../media/tini/rev1/05-sensor/plots/05-sensor.svg" target="_blank" rel="noopener noreferrer">Schematic (SVG)</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
         </section>
 
         <section class="block">
@@ -464,21 +676,22 @@
                 <li><b>I&sup2;C expanders to direct wiring.</b> The MCP23017 chain in stage 03 never showed up on the bus, so stage 05 wired the grid straight to the microcontroller.</li>
                 <li><b>Push buttons to keyboard switches.</b> Push buttons felt robotic. A keyboard switch sounds the note only when the key bottoms out, like a piano hammer reaching the string.</li>
                 <li><b>Capacitive touch to pressure sensing.</b> Pressure gives every note velocity, so a harder press plays louder.</li>
-                <li><b>One board to four.</b> Sensors, microcontroller and power on one board left too little routing room.</li>
+                <li><b>One board to five.</b> Sensors, microcontroller, synthesis controls, pitch strip, and power on one board left too little routing room and prevented independent servicing.</li>
                 <li><b>ESP32-S3 to STM32G474.</b> Keeping the ESP32 had started to force cuts to the requirements. The STM32 has far more inputs, more speed and room for onboard audio synthesis.</li>
-                <li><b>Power on its own board.</b> It frees routing space on the motherboard, keeps power-stage noise away from the sensing circuits, and makes the power stage repairable on its own.</li>
+                <li><b>8-layer concept to 6-layer Rev2 motherboard.</b> Partitioning power off the motherboard allowed a compact 215 &times; 85 mm, 6-layer stackup (F.Cu / GND1 / SIG / GND2 / PWR / B.Cu) with 0 DRC errors and 0 warnings.</li>
+                <li><b>Isolated power board with worst-case headroom.</b> Moving power onto <code>01_Power</code> keeps switching noise away from the sensing circuits, makes the power stage independently repairable, and preserves current headroom sized for the earlier 864-LED worst-case budget even though Rev2 populates 417 SK6812s.</li>
             </ul>
         </section>
 
         <section class="block">
             <h2>Next: First Article and Bring-Up</h2>
-            <p>Before anything is ordered: finish routing, bring the design-rule and electrical-rule checks to zero errors, and check the boards against the fabricator's manufacturing rules. The first order will be the motherboard and power board, plus a small test board with a few sensor cells, so the cell design is proven before the 400 &times; 380 mm sensor plate is ordered. The bring-up plan, its pass/fail checks and the results will be posted here.</p>
+            <p>With Rev2 <code>01_Power</code> and <code>02_Motherboard</code> at 0 DRC errors, 0 warnings, and completed simulations, the next step is exporting fabrication files and ordering them as a first article alongside a small test board carrying a few sensor cells, so the cell design is proven before the 400 &times; 380 mm sensor plate is fabricated. The bring-up plan, its pass/fail checks and the results will be posted here.</p>
         </section>
 
         <section class="block">
             <h2>More Engineering Work</h2>
             <nav class="next-pages" aria-label="More engineering work">
-                <a href="../tims/">TIMS<span>The MIDI trumpet</span></a>
+                <a href="../tims/">TIMS<span>Trumpet Instrument: MIDI Synthesizer</span></a>
                 <a href="../switch-report/">Switch report<span>Component characterization</span></a>
                 <a href="../">Overview<span>All engineering work</span></a>
             </nav>
@@ -492,6 +705,7 @@
             <p>&copy; 2026 Anthony Rizvanov &nbsp;&nbsp;<a href="mailto:anthony@rizvanovcreation.com">anthony@rizvanovcreation.com</a></p>
             <nav aria-label="Footer">
                 <a href="../">Engineering overview</a>
+                <a href="../../about-me/industry-tools/">Industry tools</a>
                 <a href="https://www.linkedin.com/in/anthony-rizvanov-bb935229b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="../../about-me/">Full portfolio</a>
             </nav>

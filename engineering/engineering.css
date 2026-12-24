@@ -208,3 +208,61 @@
 }
 .next-pages a span { display: block; font-family: var(--sans); font-size: .875rem; color: var(--muted); margin-top: .25rem; }
 .next-pages a:hover, .next-pages a:focus-visible { border-top-color: var(--silver); }
+
+/* ---------- Board revision drawers & output links ---------- */
+.board-drawers {
+    margin: 2rem 0 2.5rem;
+    border-bottom: 1px solid var(--rule);
+}
+.board-drawer {
+    border-top: 1px solid var(--rule-strong);
+}
+.board-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .4rem 1.5rem;
+    padding: 1.25rem 0;
+    color: var(--ink);
+}
+.board-drawer summary::-webkit-details-marker { display: none; }
+.board-drawer summary .drawer-title {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    color: var(--ink);
+}
+.board-drawer summary .drawer-meta {
+    font-size: .875rem;
+    color: var(--muted);
+    margin-right: auto;
+}
+.board-drawer summary::after {
+    content: "+";
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    color: var(--silver);
+    line-height: 1;
+    transition: transform .2s ease;
+}
+.board-drawer[open] summary::after { content: "−"; }
+.board-drawer summary:hover .drawer-title { color: var(--silver-hi); }
+.board-drawer-body {
+    padding: 0 0 2.25rem;
+}
+.board-drawer-body .carousel { margin-top: 1rem; }
+.plot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+    margin: 1.25rem 0 .25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: .875rem;
+}
+.plot-links .plot-label {
+    color: var(--muted);
+    margin-right: .25rem;
+}

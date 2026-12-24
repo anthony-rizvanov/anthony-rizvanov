@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PCB Design &amp; Hardware | Anton Fanisovich Rizvanov</title>
-    <meta name="description" content="Custom PCB design and electronic instrument hardware, from two-layer boards to eight-layer stackups, by Anton Fanisovich Rizvanov.">
+    <title>PCB Design &amp; Hardware | Anthony Rizvanov</title>
+    <meta name="description" content="Custom PCB design and electronic instrument hardware, from two-layer boards to six-layer multi-board systems in KiCad, by Anthony Rizvanov.">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://www.rizvanovcreation.com/about-me/pcb-design/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PCB Design &amp; Hardware | Anton Fanisovich Rizvanov">
-    <meta property="og:description" content="Custom PCB design and electronic instrument hardware, from two-layer boards to eight-layer stackups, by Anton Fanisovich Rizvanov.">
+    <meta property="og:title" content="PCB Design &amp; Hardware | Anthony Rizvanov">
+    <meta property="og:description" content="Custom PCB design and electronic instrument hardware, from two-layer boards to six-layer multi-board systems in KiCad, by Anthony Rizvanov.">
     <meta property="og:url" content="https://www.rizvanovcreation.com/about-me/pcb-design/">
     <meta property="og:image" content="https://www.rizvanovcreation.com/about-me/mainpageIMG/RZVsymbolONLY.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +24,11 @@
 
     <header class="site-header">
         <div class="bar">
-            <a class="wordmark" href="../"><img src="../mainpageIMG/RZVsymbolONLY.png" alt="" width="30" height="32">Anton Rizvanov</a>
-            <a class="nav-feature lead" href="../../engineering/">Engineering portfolio</a>
+            <a class="wordmark" href="../"><img src="../mainpageIMG/RZVsymbolONLY.png" alt="" width="30" height="32">Anthony Rizvanov</a>
+            <div class="nav-feature-group lead">
+                <a class="nav-feature" href="../../engineering/">Engineering portfolio</a>
+                <a class="nav-feature" href="../industry-tools/">Industry tools</a>
+            </div>
             <span class="nav-sep" aria-hidden="true"></span>
             <nav class="site-nav" aria-label="Sections">
             <a href="../jazz-trumpet/">Jazz trumpet</a>
@@ -44,40 +47,52 @@
         <header class="page-hero">
             <p class="eyebrow">Hardware</p>
             <h1>PCB Design &amp; Hardware</h1>
-            <p class="lede">From KiCad and EasyEDA schematic capture to routing dense boards for manufacture, Anton designs custom hardware built around one idea: electronic instruments that behave like instruments rather than interfaces.</p>
+            <p class="lede">From KiCad and EasyEDA schematic capture to multi-board PCB layout, Anthony designs custom hardware built around one idea: electronic instruments that behave like instruments rather than interfaces.</p>
         </header>
 
         <!-- Learning curve -->
         <section class="block">
-            <h2>Two Years, Fundamentals to Eight Layers</h2>
-            <p>Anton went from first principles to eight-layer stackup design in two years, while carrying a full-time course load at Berklee and working part time as a repair technician. There was no degree program behind it and no team to hand a layout off to — the path ran from Ohm's law and passive components to schematic capture, then to two-layer boards, then to controlled-impedance routing and dense multilayer stackups with the constraints that come with them.</p>
-            <p>Working the repair bench through the same period shortened the loop considerably. Diagnosing failures in production hardware at the component level teaches you which design decisions survive contact with the real world and which ones show up later as a board that cannot be serviced, and that feedback went straight back into how he lays out his own work.</p>
+            <h2>From Fundamentals to Six-Layer Multi-Board Systems</h2>
+            <p>Self-taught in hardware design since July 2024, Anthony moved from breadboard prototypes and hand-etched two-sided boards to six-layer multi-board KiCad layouts while carrying a full-time course load at Berklee and working full-time as a repair technician. Every design decision is driven by physical prototypes, bench testing, and iterative revision — with all 21 prototype stages documented, including the builds that failed.</p>
+            <p>Working the repair bench through the same period shortened the loop considerably. Diagnosing failures in production consumer hardware at the component level teaches you which layout decisions survive real-world service and which ones turn a board into scrap — feedback that directly drives how power, sensing, and control stages are partitioned across separate boards.</p>
             <ul class="stack">
-                <li><strong>Schematic capture</strong><span>KiCad and EasyEDA, from block diagram through netlist and ERC.</span></li>
-                <li><strong>Multilayer routing</strong><span>Two-layer boards through eight-layer stackups, with plane and return-path planning.</span></li>
-                <li><strong>Signal integrity</strong><span>Controlled impedance, ground reference continuity, and decoupling strategy.</span></li>
-                <li><strong>Design for manufacture</strong><span>Fabrication and assembly constraints, footprints, and serviceable layout.</span></li>
+                <li><strong>Schematic capture</strong><span>KiCad and EasyEDA, from system block diagram through netlists, custom symbols, USB Power Delivery (USB-PD) negotiation and protection, AGND/DGND net ties, and electrical-rule checks (ERC).</span></li>
+                <li><strong>Multilayer PCB layout</strong><span>Two-layer through six-layer boards, solid reference planes and return-path planning, decoupling capacitor placement, custom footprint creation from mechanical datasheets, and serviceable multi-board partitioning.</span></li>
+                <li><strong>Sensing &amp; interfaces</strong><span>Hand-etched two-sided boards with UV-cured solder mask, Velostat pressure matrices, matrix ghosting prevention with per-cell isolation diodes, SPI / I&sup2;C / UART / MIDI serial framing, and written component characterization.</span></li>
+                <li><strong>DFM &amp; workflow</strong><span>Design for Manufacture and Assembly (DFM/DFA) rules, BOM development, component sourcing, zero-error DRC verification, simulation review ahead of first-article fabrication, and Git version control.</span></li>
             </ul>
         </section>
 
         <!-- Instruments -->
         <section class="block">
             <h2>Custom Electronic Instruments</h2>
-            <p>The design work centers on instruments. The Tonnetz Grid MIDI controller is the largest of them: a multi-layered board built around overlapping 12x8 FSR matrices with integrated SK6812 addressable LEDs, laying the harmonic lattice out as something you can actually play with your hands. Alongside it sit compact matrixed macro keyboards built on ESP32-S2 microcontrollers.</p>
-            <p>Pressure sensing at that density is the hard part. Overlapping FSR matrices mean scanning without ghosting, keeping analog reads clean while addressable LEDs switch underneath them, and holding the whole thing to a mechanical stackup that still feels good under the fingers.</p>
+            <p>The hardware work centers on two original MIDI instruments, both currently in design and not yet fabricated. <strong>TINI</strong> (Tonal Intervallic Net Instrument) is a five-board Rev2 system built around three interleaved 12&times;8 Tonnetz FSR matrices (288 pressure cells), 417 addressable SK6812 LEDs plus status and level indicators, a 6-layer STM32G474 motherboard (215 &times; 85 mm), and a dedicated power board sized for worst-case LED current headroom.</p>
+            <p><strong>TIMS</strong> (Trumpet Instrument: MIDI Synthesizer) brings trumpet technique to a breath-controlled wind synthesizer: nine physical prototype stages built from July 2024 through February 2026, a characterized control-panel switch (report CCR-001), and a four-board Teensy 4.1 Mk.1 hardware architecture queued for schematic capture and layout.</p>
         </section>
 
         <!-- Gallery -->
         <section class="block">
             <h2>Bench and Boards</h2>
-            <p class="block-sub">Fabrication and bring-up</p>
-            <div class="carousel" data-carousel>
-                <div class="carousel-viewport" aria-label="Hardware photographs">
+            <p class="block-sub">Hand-etched prototypes and KiCad Rev2 layouts (not yet fabricated)</p>
+            <div class="carousel contain" data-carousel>
+                <div class="carousel-viewport" aria-label="Hardware photographs and KiCad layouts">
                     <ul class="carousel-track">
                         <li class="carousel-slide">
                             <figure>
-                                <img src="pcbdesignCONT/IMG_1252.jpg" alt="Populated circuit board with ribbon cables under bring-up on the bench, beside a large copper trace matrix panel" loading="lazy" decoding="async">
-                                <figcaption>Board bring-up on the bench, with the copper trace matrix panel in the foreground</figcaption>
+                                <img src="../../engineering/media/tini/rev2/02-motherboard/3d/02-mtb-view-1.png" alt="3D KiCad render of the TINI Rev2 6-layer motherboard" loading="lazy" decoding="async">
+                                <figcaption>TINI Rev2 02_Motherboard (6 layers, 215 &times; 85 mm) — 0 DRC errors, 0 warnings, simulations complete. Not yet fabricated.</figcaption>
+                            </figure>
+                        </li>
+                        <li class="carousel-slide">
+                            <figure>
+                                <img src="../../engineering/media/tini/rev2/01-power/3d/01-pwr-view-1.png" alt="3D KiCad render of the TINI Rev2 power board" loading="lazy" decoding="async">
+                                <figcaption>TINI Rev2 01_Power — isolated power distribution board with 0 DRC errors and 0 warnings. Not yet fabricated.</figcaption>
+                            </figure>
+                        </li>
+                        <li class="carousel-slide">
+                            <figure>
+                                <img src="pcbdesignCONT/IMG_1252.jpg" alt="Hand-etched prototype circuit boards with ribbon cables on the bench beside a Velostat copper trace matrix panel" loading="lazy" decoding="async">
+                                <figcaption>TINI Stage 11 bench prototype: hand-etched two-sided boards and Raspberry Pi 5 reading the copper-strip pressure grid.</figcaption>
                             </figure>
                         </li>
                     </ul>
@@ -87,7 +102,7 @@
 
         <section class="block">
             <h2>Engineering Portfolio</h2>
-            <p>Prototype histories, board designs and test reports for both instruments, TINI and TIMS, are documented stage by stage in the engineering portfolio.</p>
+            <p>Full prototype histories, Rev1 and Rev2 KiCad renders, copper layer plots, schematics, and test reports for TINI, TIMS, and switch report CCR-001 live in the engineering portfolio.</p>
             <a class="button ghost" href="../../engineering/">Open the engineering portfolio</a>
         </section>
 
@@ -96,9 +111,10 @@
     <footer class="page-footer">
         <div class="bar">
             <img class="mark" src="../mainpageIMG/RZVsymbolONLY.png" alt="" width="40" height="43">
-            <p>&copy; 2026 Anton Fanisovich Rizvanov</p>
+            <p>&copy; 2026 Anthony Rizvanov</p>
             <nav aria-label="Footer">
                 <a href="../../engineering/">Engineering portfolio</a>
+                <a href="../industry-tools/">Industry tools</a>
                 <a href="../">All work</a>
                 <a href="../contact/">Contact</a>
             </nav>
