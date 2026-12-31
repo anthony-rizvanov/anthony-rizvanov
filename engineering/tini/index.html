@@ -48,7 +48,7 @@
             <h1 class="metal">TINI</h1>
             <p class="hero-sub">Tonal Intervallic Net Instrument</p>
             <p class="lede">A grid instrument laid out as a Tonnetz. Each cell is a note and each direction on the grid is a fixed interval, so a chord or a scale is a shape you can hold under your fingers. I've built and played twelve physical prototypes; the professional version is in design in KiCad.</p>
-            <p class="status-strip"><b>Status:</b> 12 prototype stages built, 4 worked. Complete five-board Rev1 baseline archived below; Rev2 active (01_Power and 6-layer 02_Motherboard at 0 DRC errors, 0 warnings, simulations complete). Nothing fabricated yet.</p>
+            <p class="status-strip"><b>Status:</b> 12 prototype stages built, 4 worked. Complete five-board Rev1 baseline archived below; Rev2 active (01_Power, 6-layer 02_Motherboard, and 03_Daughterboard at 0 DRC errors, 0 warnings, simulations complete). Nothing fabricated yet.</p>
         </header>
 
         <section class="block">
@@ -419,7 +419,7 @@
                     <tbody>
                         <tr><td>01_Power</td><td>Isolated 12 V input, protection, dual buck regulation, LED data buffering, and test points; sized with worst-case headroom for the earlier 864-LED current budget. 1 status indicator LED.</td><td>0 DRC errors, 0 warnings, simulations complete; awaiting fabrication outputs.</td></tr>
                         <tr><td>02_Motherboard</td><td>6 copper layers (F.Cu, In1 GND1, In2 SIG, In3 GND2, In4 PWR, B.Cu), 215 &times; 85 mm. STM32G474 reading 36 analog sense channels; USB-C, MIDI IN/OUT, stereo Line Out, Aux Out, Sustain &amp; Expression jacks, SWD header. 2 status LEDs.</td><td>0 DRC errors, 0 warnings, simulations complete; awaiting fabrication outputs.</td></tr>
-                        <tr><td>03_Daughterboard</td><td>Front-panel synthesis &amp; control interface (3 oscillator faders, master volume, 12 rotary knobs, Matrix Preset bank storing up to 11 user-defined board tunings and nets alongside the default Tonnetz, display). 12 SK6812 + 50 non-addressable LEDs.</td><td>Placement finished; routing and board setup pending.</td></tr>
+                        <tr><td>03_Daughterboard</td><td>Front-panel synthesis &amp; control interface (3 oscillator faders, master volume, 12 rotary knobs, Matrix Preset bank storing up to 11 user-defined board tunings and nets alongside the default Tonnetz, display). 12 SK6812 + 50 non-addressable LEDs.</td><td>0 DRC errors, 0 warnings, simulations complete; awaiting fabrication outputs.</td></tr>
                         <tr><td>04_Auxiliary</td><td>Left-edge pitch mod / pitch bend touch strip, transpose &amp; octave indicators, matrix sense toggles. 21 SK6812 + 16 non-addressable LEDs.</td><td>Placement and preliminary unchecked routing complete.</td></tr>
                         <tr><td>05_Sensor-Plate</td><td>Email <a class="text-link" href="mailto:anthony@rizvanovcreation.com">anthony@rizvanovcreation.com</a> for more information.</td><td>Details available upon request.</td></tr>
                     </tbody>
@@ -435,6 +435,10 @@
                     <figcaption>Rev2 01_Power: isolated power distribution &amp; LED buffering board with 0 DRC errors and 0 warnings. Not yet fabricated.</figcaption>
                 </figure>
             </div>
+            <figure class="figure">
+                <img src="../media/tini/rev2/03-daughterboard/3d/03-dtb-view-1.png" alt="3D KiCad render of TINI Rev2 03_Daughterboard synthesis and Matrix Preset control surface" loading="lazy" decoding="async">
+                <figcaption>Rev2 03_Daughterboard: front-panel synthesis controls &amp; Matrix Preset bank with 0 DRC errors, 0 warnings, and simulations complete. Not yet fabricated.</figcaption>
+            </figure>
 
             <div class="board-drawers">
                 <details class="board-drawer" open>
@@ -494,6 +498,32 @@
                         <div class="plot-links">
                             <span class="plot-label">Exports:</span>
                             <a class="text-link" href="../media/tini/rev2/01-power/plots/tini-rev2-01-power.pdf" target="_blank" rel="noopener noreferrer">Board plot (PDF)</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="board-drawer">
+                    <summary>
+                        <span class="drawer-title">Rev2 &middot; 03_Daughterboard</span>
+                        <span class="drawer-meta">0 DRC errors &amp; warnings &middot; 4 3D renders &middot; 7 layer views</span>
+                    </summary>
+                    <div class="board-drawer-body">
+                        <div class="carousel contain" data-carousel>
+                            <div class="carousel-viewport" aria-label="Rev2 03_Daughterboard 3D and copper layer views">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/3d/03-dtb-birds-eye-view.png" alt="Rev2 03_Daughterboard 3D top view" loading="lazy" decoding="async"><figcaption>3D render: bird&rsquo;s-eye view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/3d/03-dtb-view-1.png" alt="Rev2 03_Daughterboard 3D isometric view 1" loading="lazy" decoding="async"><figcaption>3D render: isometric view 1.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/3d/03-dtb-view-2.png" alt="Rev2 03_Daughterboard 3D angle view 2" loading="lazy" decoding="async"><figcaption>3D render: angle view 2.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/3d/03-dtb-view-3.png" alt="Rev2 03_Daughterboard 3D angle view 3" loading="lazy" decoding="async"><figcaption>3D render: angle view 3.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-all-zones-filled.png" alt="Rev2 03_Daughterboard all layers with zones filled" loading="lazy" decoding="async"><figcaption>Copper layout: all layers, zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-no-fill-all-layers.png" alt="Rev2 03_Daughterboard all layers unfilled" loading="lazy" decoding="async"><figcaption>Copper layout: all layers, unfilled trace view.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-f-cu.png" alt="Rev2 03_Daughterboard F.Cu routing" loading="lazy" decoding="async"><figcaption>F.Cu: top routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-f-cu-zone-filled.png" alt="Rev2 03_Daughterboard F.Cu zone fill" loading="lazy" decoding="async"><figcaption>F.Cu: zones filled.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-in1-cu-5v-zone-filled.png" alt="Rev2 03_Daughterboard In1.Cu 5V power plane" loading="lazy" decoding="async"><figcaption>In1.Cu: 5V power distribution plane.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-b-cu.png" alt="Rev2 03_Daughterboard B.Cu routing" loading="lazy" decoding="async"><figcaption>B.Cu: bottom routing.</figcaption></figure></li>
+                                    <li class="carousel-slide"><figure><img src="../media/tini/rev2/03-daughterboard/board/03-dtb-b-cu-zone-filled.png" alt="Rev2 03_Daughterboard B.Cu zone fill" loading="lazy" decoding="async"><figcaption>B.Cu: zones filled.</figcaption></figure></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </details>
@@ -640,7 +670,7 @@
 
         <section class="block">
             <h2>Next: First Article and Bring-Up</h2>
-            <p>With Rev2 <code>01_Power</code> and <code>02_Motherboard</code> at 0 DRC errors, 0 warnings, and completed simulations, the next step is exporting fabrication files and ordering them as a first article alongside a small test board carrying a few sensor cells, so the cell design is proven before the full-scale sensor plate is fabricated. The bring-up plan, its pass/fail checks and the results will be posted here.</p>
+            <p>With Rev2 <code>01_Power</code>, <code>02_Motherboard</code>, and <code>03_Daughterboard</code> at 0 DRC errors, 0 warnings, and completed simulations, the next step is exporting fabrication files and ordering them as a first article alongside a small test board carrying a few sensor cells, so the cell design is proven before the full-scale sensor plate is fabricated. The bring-up plan, its pass/fail checks and the results will be posted here.</p>
         </section>
 
         <section class="block">
