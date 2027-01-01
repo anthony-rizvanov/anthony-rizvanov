@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felix’s MacBook Pro &amp; iPad Guide</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="description" content="Personal Windows 11 to MacBook Pro and iPad reference guide for Felix.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="gate-locked">
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main guide</a>
+
+  <!-- ====================================================================
+       PIN GATE (PIN: 7429 — Remembered in Browser After First Entry)
+       ==================================================================== -->
+  <div id="pinGate" class="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-gate-topbar">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn is-active" data-lang-set="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang-set="ru" aria-pressed="false">РУС</button>
+      </div>
+    </div>
+
+    <div class="pin-card">
+      <div class="pin-icon-wrap" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 id="pinTitle" data-i18n="pinTitle">Welcome, Felix</h1>
+      <p data-i18n="pinSubtitle">Enter your 4-digit PIN to open your personal MacBook Pro &amp; iPad guide.</p>
+
+      <form id="pinForm" autocomplete="off">
+        <div class="pin-input-row">
+          <label for="pinInput" class="sr-only" data-i18n="pinLabel">4-digit PIN</label>
+          <input
+            id="pinInput"
+            class="pin-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="••••"
+            aria-describedby="pinError"
+            autofocus
+          >
+        </div>
+
+        <div id="pinError" class="pin-error" role="alert" aria-live="polite"></div>
+
+        <div class="pin-keypad" aria-label="Number pad">
+          <button type="button" class="pin-key" data-digit="1">1</button>
+          <button type="button" class="pin-key" data-digit="2">2</button>
+          <button type="button" class="pin-key" data-digit="3">3</button>
+          <button type="button" class="pin-key" data-digit="4">4</button>
+          <button type="button" class="pin-key" data-digit="5">5</button>
+          <button type="button" class="pin-key" data-digit="6">6</button>
+          <button type="button" class="pin-key" data-digit="7">7</button>
+          <button type="button" class="pin-key" data-digit="8">8</button>
+          <button type="button" class="pin-key" data-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-action" id="pinClearBtn" data-i18n="pinClear">Clear</button>
+          <button type="button" class="pin-key" data-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-action" id="pinBackBtn" aria-label="Backspace">⌫</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="pinUnlockBtn">Open My Guide</button>
+      </form>
+
+      <p class="pin-note" data-i18n="pinRememberNote">You only need to enter this once — your Mac and iPad browser will remember it automatically.</p>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       STICKY TOP UTILITY BAR
+       ==================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebarNav" aria-label="Open table of contents">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#top" class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span data-i18n="brandTitle">Felix’s Mac &amp; iPad Guide</span>
+      </a>
+    </div>
+
+    <div class="topbar-search">
+      <div class="search-input-wrap">
+        <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="guideSearch" class="sr-only" data-i18n="searchLabel">Search this guide</label>
+        <input
+          id="guideSearch"
+          class="search-input"
+          type="search"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="How do I… (print, Russian, OneDrive, iPad)"
+          autocomplete="off"
+        >
+        <button type="button" id="searchClear" class="search-clear" hidden aria-label="Clear search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="searchResults" class="search-results" role="region" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="text-size-group" role="group" aria-label="Text size">
+        <button type="button" class="size-btn" data-size-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <button type="button" class="size-btn is-active" data-size-step="0" aria-label="Default text size" title="Default text size">A</button>
+        <button type="button" class="size-btn" data-size-step="1" aria-label="Larger text" title="Larger text">A+</button>
+      </div>
+
+      <button type="button" id="topPrintBtn" class="btn btn-secondary topbar-print-btn">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="btn-label" data-i18n="topPrintBtn">Print Cheat Sheet</span>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn is-active" data-lang-set="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang-set="ru" aria-pressed="false">РУС</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- ====================================================================
+       MAIN PAGE SHELL (SIDEBAR TOC + GUIDE CONTENT)
+       ==================================================================== -->
+  <div id="top" class="page-shell">
+    <nav id="sidebarNav" class="sidebar" aria-label="Guide sections">
+      <div class="sidebar-heading" data-i18n="tocHeading">Contents</div>
+      <ul class="toc-list">
+        <li><a class="toc-link is-active" href="#start">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+          <span data-i18n="tocStart">1. Quick Start Tour</span>
+        </a></li>
+        <li><a class="toc-link" href="#translator">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+          <span data-i18n="tocTranslator">2. Windows 11 → Mac</span>
+        </a></li>
+        <li><a class="toc-link" href="#keyboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6.01" y2="10"></line><line x1="10" y1="10" x2="10.01" y2="10"></line><line x1="14" y1="10" x2="14.01" y2="10"></line><line x1="18" y1="10" x2="18.01" y2="10"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+          <span data-i18n="tocKeyboard">3. Keyboard &amp; Russian</span>
+        </a></li>
+        <li><a class="toc-link" href="#files">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span data-i18n="tocFiles">4. Files, OneDrive &amp; Basics</span>
+        </a></li>
+        <li><a class="toc-link" href="#apps">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span data-i18n="tocApps">5. Work Apps &amp; Printing</span>
+        </a></li>
+        <li><a class="toc-link" href="#ipad">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span data-i18n="tocIpad">6. Your iPad Guide</span>
+        </a></li>
+        <li><a class="toc-link" href="#ecosystem">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+          <span data-i18n="tocEcosystem">7. Mac + iPad + iPhone</span>
+        </a></li>
+        <li><a class="toc-link" href="#help">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span data-i18n="tocHelp">8. Troubleshooting &amp; Safety</span>
+        </a></li>
+        <li><a class="toc-link" href="#cheatsheet">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span data-i18n="tocCheat">9. 1-Page Print Cheat Sheet</span>
+        </a></li>
+      </ul>
+
+      <a href="#help" class="sidebar-panic">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span data-i18n="sidebarPanic">Stuck? Don’t Panic Fixes</span>
+      </a>
+
+      <div class="sidebar-note" data-i18n="sidebarSpec">
+        Built for your 2020 MacBook Pro 13″ (macOS Tahoe 26.7.5), iPad, iPhone, Microsoft 365 &amp; OneDrive, and HP OfficeJet Pro 8620 printer.
+      </div>
+    </nav>
+
+    <main id="main-content" class="main-content">
+      <!-- ================================================================
+           HERO WELCOME
+           ================================================================ -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div>
+          <h1 id="heroHeading" data-i18n="heroTitle">Welcome to Your MacBook Pro &amp; iPad, Felix</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Everything from your HP Windows 11 laptop is already moved over and ready. This personal handbook translates every Windows habit into its exact Mac and iPad equivalent—step by step, at your own pace.
+          </p>
+          <div class="hero-actions">
+            <a href="#start" class="btn btn-primary" data-i18n="heroBtnTour">Start the Visual Tour</a>
+            <a href="#keyboard" class="btn btn-secondary" data-i18n="heroBtnKeys">Practice Mac Shortcuts</a>
+            <a href="#ipad" class="btn btn-secondary" data-i18n="heroBtnIpad">Open iPad Guide</a>
+          </div>
+        </div>
+
+        <aside class="hero-summary-box" aria-labelledby="setupBoxTitle">
+          <h2 id="setupBoxTitle" data-i18n="setupBoxTitle">Your Setup — Ready to Go</h2>
+          <ul class="device-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+              <div>
+                <strong data-i18n="setupMacName">MacBook Pro 13″ (2020, 4× USB-C)</strong>
+                <span data-i18n="setupMacDesc">macOS Tahoe 26.7.5 · Touch Bar + Touch ID · 1 TB SSD</span>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              <div>
+                <strong data-i18n="setupAppleName">Linked iPad &amp; iPhone</strong>
+                <span data-i18n="setupAppleDesc">Same Apple Account · Sidecar, AirDrop, Messages &amp; FaceTime</span>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+              <div>
+                <strong data-i18n="setupCloudName">Microsoft 365 &amp; OneDrive</strong>
+                <span data-i18n="setupCloudDesc">Word, Excel, Outlook &amp; OneDrive synced between Mac and iPad</span>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <div>
+                <strong data-i18n="setupPrinterName">HP OfficeJet Pro 8620</strong>
+                <span data-i18n="setupPrinterDesc">Wireless printing &amp; scanning from MacBook and iPad</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           SECTION 1: QUICK START TOUR (HARDWARE + MACOS TAHOE DESKTOP)
+           ================================================================ -->
+      <section id="start" class="guide-section" aria-labelledby="sec1Title">
+        <div class="section-header">
+          <h2 id="sec1Title" data-i18n="sec1Title">1. Quick Start Tour: Your MacBook Pro &amp; Desktop</h2>
+          <p class="section-intro" data-i18n="sec1Intro">Click any numbered circle on the diagrams below to see what each part does and how it compares to your old Windows 11 HP laptop.</p>
+        </div>
+
+        <h3 data-i18n="hwTourTitle">A. Your MacBook Pro Hardware (Model A2251)</h3>
+        <div class="tour-grid">
+          <div class="diagram-stage">
+            <svg viewBox="0 0 680 420" role="img" aria-label="Interactive diagram of 2020 13-inch MacBook Pro showing four USB-C ports, Esc key, Touch Bar, Touch ID, Command key, and Trackpad">
+              <!-- Outer Aluminum Chassis -->
+              <rect x="78" y="34" width="524" height="348" rx="22" fill="#D8DCE3" stroke="#7A828F" stroke-width="2.5"></rect>
+              <!-- Speaker Grilles -->
+              <rect x="100" y="96" width="24" height="148" rx="4" fill="#B8BFC9"></rect>
+              <rect x="556" y="96" width="24" height="148" rx="4" fill="#B8BFC9"></rect>
+              <!-- Left Side Port Callouts (2x Thunderbolt 3 USB-C) -->
+              <rect x="20" y="92" width="54" height="24" rx="5" fill="#16181C"></rect>
+              <text x="47" y="108" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">USB-C</text>
+              <rect x="20" y="126" width="54" height="24" rx="5" fill="#16181C"></rect>
+              <text x="47" y="142" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">USB-C</text>
+              <!-- Right Side Port Callouts (2x Thunderbolt 3 USB-C + Audio) -->
+              <rect x="606" y="92" width="54" height="24" rx="5" fill="#16181C"></rect>
+              <text x="633" y="108" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">USB-C</text>
+              <rect x="606" y="126" width="54" height="24" rx="5" fill="#16181C"></rect>
+              <text x="633" y="142" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">USB-C</text>
+              <circle cx="622" cy="176" r="8" fill="#464C59"></circle>
+              <text x="647" y="180" fill="#383E47" font-size="9.5" font-weight="600" text-anchor="middle">3.5mm</text>
+
+              <!-- Keyboard Recess -->
+              <rect x="134" y="62" width="412" height="196" rx="10" fill="#23272F"></rect>
+              <!-- Physical Esc Key -->
+              <rect x="142" y="70" width="38" height="22" rx="4" fill="#111317" stroke="#5A6270" stroke-width="1.2"></rect>
+              <text x="161" y="85" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">esc</text>
+              <!-- Touch Bar (Expanded Control Strip) -->
+              <rect x="188" y="70" width="314" height="22" rx="4" fill="#0B0D10" stroke="#4D5564" stroke-width="1.2"></rect>
+              <text x="236" y="85" fill="#E6EEF9" font-size="9.5" font-weight="600" text-anchor="middle">☀ −   ☀ +</text>
+              <text x="336" y="85" fill="#E6EEF9" font-size="9.5" font-weight="600" text-anchor="middle">⊞   ⌕</text>
+              <text x="442" y="85" fill="#E6EEF9" font-size="9.5" font-weight="600" text-anchor="middle">MUTE   VOL −   VOL +</text>
+              <!-- Touch ID Power Button -->
+              <rect x="510" y="70" width="28" height="22" rx="4" fill="#111317" stroke="#99B9E0" stroke-width="1.5"></rect>
+              <circle cx="524" cy="81" r="6" fill="none" stroke="#99B9E0" stroke-width="1.3"></circle>
+
+              <!-- Simplified Keyboard Rows -->
+              <rect x="142" y="100" width="396" height="26" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <text x="516" y="117" fill="#D8DCE3" font-size="9.5" font-weight="600" text-anchor="middle">delete</text>
+              <rect x="142" y="132" width="396" height="26" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <rect x="142" y="164" width="396" height="26" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <text x="514" y="181" fill="#D8DCE3" font-size="9.5" font-weight="600" text-anchor="middle">return</text>
+              <rect x="142" y="196" width="396" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <!-- Bottom Modifier Row Highlighting Command -->
+              <rect x="142" y="226" width="36" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <text x="160" y="242" fill="#D8DCE3" font-size="9.5" text-anchor="middle">fn</text>
+              <rect x="182" y="226" width="34" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <text x="199" y="242" fill="#D8DCE3" font-size="10" text-anchor="middle">⌃</text>
+              <rect x="220" y="226" width="34" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <text x="237" y="242" fill="#D8DCE3" font-size="10" text-anchor="middle">⌥</text>
+              <rect x="258" y="226" width="46" height="24" rx="4" fill="#134686" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              <text x="281" y="242" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">⌘</text>
+              <rect x="308" y="226" width="110" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+              <rect x="422" y="226" width="46" height="24" rx="4" fill="#134686" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              <text x="445" y="242" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">⌘</text>
+              <rect x="472" y="226" width="66" height="24" rx="4" fill="#15171C" stroke="#3D434F"></rect>
+
+              <!-- Force Touch Trackpad -->
+              <rect x="222" y="272" width="236" height="96" rx="10" fill="#CFD4DC" stroke="#7A828F" stroke-width="1.8"></rect>
+              <text x="340" y="324" fill="#383E47" font-size="12" font-weight="600" text-anchor="middle" data-i18n="svgTrackpadLabel">Force Touch Trackpad</text>
+
+              <!-- Interactive Numbered Hotspot Pins -->
+              <g class="hotspot-group is-active" data-tour="hw" data-id="ports" tabindex="0" role="button" aria-label="Pin 1: Four USB-C Thunderbolt Ports">
+                <circle class="pin-circle" cx="56" cy="120" r="15"></circle>
+                <text class="pin-text" x="56" y="120">1</text>
+              </g>
+              <g class="hotspot-group" data-tour="hw" data-id="esc" tabindex="0" role="button" aria-label="Pin 2: Physical Esc Key">
+                <circle class="pin-circle" cx="152" cy="52" r="15"></circle>
+                <text class="pin-text" x="152" y="52">2</text>
+              </g>
+              <g class="hotspot-group" data-tour="hw" data-id="touchbar" tabindex="0" role="button" aria-label="Pin 3: Touch Bar Controls">
+                <circle class="pin-circle" cx="344" cy="52" r="15"></circle>
+                <text class="pin-text" x="344" y="52">3</text>
+              </g>
+              <g class="hotspot-group" data-tour="hw" data-id="touchid" tabindex="0" role="button" aria-label="Pin 4: Touch ID Power Button">
+                <circle class="pin-circle" cx="534" cy="52" r="15"></circle>
+                <text class="pin-text" x="534" y="52">4</text>
+              </g>
+              <g class="hotspot-group" data-tour="hw" data-id="cmd" tabindex="0" role="button" aria-label="Pin 5: Command Key">
+                <circle class="pin-circle" cx="281" cy="238" r="15"></circle>
+                <text class="pin-text" x="281" y="238">5</text>
+              </g>
+              <g class="hotspot-group" data-tour="hw" data-id="trackpad" tabindex="0" role="button" aria-label="Pin 6: Force Touch Trackpad">
+                <circle class="pin-circle" cx="340" cy="354" r="15"></circle>
+                <text class="pin-text" x="340" y="354">6</text>
+              </g>
+            </svg>
+            <div class="diagram-caption" data-i18n="hwDiagramCaption">Click numbers 1–6 on the MacBook Pro or the buttons on the right.</div>
+          </div>
+
+          <div class="tour-detail-panel" aria-live="polite">
+            <div id="hwPills" class="tour-pills"></div>
+            <div id="hwDetailTitle" class="tour-detail-title"></div>
+            <div id="hwDetailWin" class="tour-detail-win"></div>
+            <p id="hwDetailBody" class="tour-detail-body"></p>
+            <div id="hwDetailTip" class="tour-detail-tip"></div>
+          </div>
+        </div>
+
+        <h3 data-i18n="deskTourTitle">B. Your macOS Tahoe Desktop Screen</h3>
+        <div class="tour-grid">
+          <div class="diagram-stage">
+            <svg viewBox="0 0 680 410" role="img" aria-label="Interactive diagram of macOS Tahoe desktop showing Top Menu Bar, Window Traffic Lights, Control Center, Spotlight Search, and Bottom Dock">
+              <!-- Screen Bezel -->
+              <rect x="16" y="16" width="648" height="378" rx="14" fill="#1C222B" stroke="#16181C" stroke-width="2"></rect>
+              <!-- Calm Static Wallpaper -->
+              <rect x="28" y="28" width="624" height="354" rx="8" fill="#DCE6F0"></rect>
+
+              <!-- Top Menu Bar -->
+              <rect x="28" y="28" width="624" height="28" fill="#F7F8FA"></rect>
+              <line x1="28" y1="56" x2="652" y2="56" stroke="#C5CDD8" stroke-width="1"></line>
+              <text x="44" y="46" fill="#16181C" font-size="13" font-weight="700"></text>
+              <text x="66" y="46" fill="#16181C" font-size="11.5" font-weight="700">Word</text>
+              <text x="114" y="46" fill="#383E47" font-size="11">File</text>
+              <text x="148" y="46" fill="#383E47" font-size="11">Edit</text>
+              <text x="184" y="46" fill="#383E47" font-size="11">View</text>
+              <text x="224" y="46" fill="#383E47" font-size="11">Insert</text>
+              <!-- Right side of Menu Bar -->
+              <text x="498" y="46" fill="#134686" font-size="10.5" font-weight="700">ABC</text>
+              <text x="534" y="46" fill="#16181C" font-size="11">⌕</text>
+              <text x="556" y="46" fill="#16181C" font-size="11">☰</text>
+              <text x="580" y="46" fill="#16181C" font-size="10.5" font-weight="600">10:30 AM</text>
+
+              <!-- Active Application Window -->
+              <rect x="76" y="84" width="380" height="218" rx="10" fill="#FFFFFF" stroke="#B7C1CE" stroke-width="1.5"></rect>
+              <!-- Window Title Bar -->
+              <rect x="76" y="84" width="380" height="32" rx="10" fill="#F1F3F6"></rect>
+              <rect x="76" y="106" width="380" height="10" fill="#F1F3F6"></rect>
+              <line x1="76" y1="116" x2="456" y2="116" stroke="#D5DCE4"></line>
+              <!-- Traffic Lights -->
+              <circle cx="98" cy="100" r="6.5" fill="#E35449"></circle>
+              <circle cx="118" cy="100" r="6.5" fill="#E9B43C"></circle>
+              <circle cx="138" cy="100" r="6.5" fill="#46B856"></circle>
+              <text x="266" y="104" fill="#383E47" font-size="11" font-weight="600" text-anchor="middle">Report_2026.docx — OneDrive</text>
+              <!-- Document Lines -->
+              <rect x="104" y="136" width="180" height="10" rx="3" fill="#2A3340"></rect>
+              <rect x="104" y="158" width="310" height="7" rx="3" fill="#A9B4C2"></rect>
+              <rect x="104" y="174" width="290" height="7" rx="3" fill="#A9B4C2"></rect>
+              <rect x="104" y="190" width="260" height="7" rx="3" fill="#A9B4C2"></rect>
+              <rect x="104" y="216" width="300" height="7" rx="3" fill="#C4CCD6"></rect>
+              <rect x="104" y="232" width="220" height="7" rx="3" fill="#C4CCD6"></rect>
+
+              <!-- Spotlight Floating Bar -->
+              <rect x="406" y="154" width="220" height="44" rx="10" fill="#FFFFFF" stroke="#134686" stroke-width="2"></rect>
+              <text x="424" y="180" fill="#134686" font-size="12" font-weight="700">⌘ + Space  Spotlight…</text>
+
+              <!-- Bottom Dock -->
+              <rect x="102" y="328" width="476" height="46" rx="14" fill="#F5F7FA" stroke="#B7C1CE" stroke-width="1.5"></rect>
+              <rect x="118" y="336" width="30" height="30" rx="7" fill="#2B7DE9"></rect>
+              <text x="133" y="355" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">Fi</text>
+              <rect x="158" y="336" width="30" height="30" rx="7" fill="#1D8FE1"></rect>
+              <text x="173" y="355" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">Sa</text>
+              <rect x="198" y="336" width="30" height="30" rx="7" fill="#185ABD"></rect>
+              <text x="213" y="355" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">W</text>
+              <circle cx="213" cy="371" r="2.3" fill="#16181C"></circle>
+              <rect x="238" y="336" width="30" height="30" rx="7" fill="#107C41"></rect>
+              <text x="253" y="355" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">X</text>
+              <rect x="278" y="336" width="30" height="30" rx="7" fill="#0078D4"></rect>
+              <text x="293" y="355" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">OD</text>
+              <rect x="318" y="336" width="30" height="30" rx="7" fill="#2D8CFF"></rect>
+              <text x="333" y="355" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">Zm</text>
+              <rect x="358" y="336" width="30" height="30" rx="7" fill="#32B74B"></rect>
+              <text x="373" y="355" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">Msg</text>
+              <line x1="406" y1="336" x2="406" y2="366" stroke="#B7C1CE" stroke-width="1.5"></line>
+              <rect x="422" y="336" width="58" height="30" rx="7" fill="#E6E0D3" stroke="#ABA394"></rect>
+              <text x="451" y="355" fill="#16181C" font-size="9.5" font-weight="700" text-anchor="middle">Downl.</text>
+              <rect x="492" y="336" width="66" height="30" rx="7" fill="#E6E0D3" stroke="#ABA394"></rect>
+              <text x="525" y="355" fill="#16181C" font-size="9.5" font-weight="700" text-anchor="middle">Trash</text>
+
+              <!-- Desktop Hotspot Pins -->
+              <g class="hotspot-group is-active" data-tour="desk" data-id="menubar" tabindex="0" role="button" aria-label="Pin 1: Top Menu Bar">
+                <circle class="pin-circle" cx="152" cy="42" r="14"></circle>
+                <text class="pin-text" x="152" y="42">1</text>
+              </g>
+              <g class="hotspot-group" data-tour="desk" data-id="lights" tabindex="0" role="button" aria-label="Pin 2: Red Yellow Green Window Buttons">
+                <circle class="pin-circle" cx="118" cy="76" r="14"></circle>
+                <text class="pin-text" x="118" y="76">2</text>
+              </g>
+              <g class="hotspot-group" data-tour="desk" data-id="control" tabindex="0" role="button" aria-label="Pin 3: Control Center and Language Icon">
+                <circle class="pin-circle" cx="554" cy="42" r="14"></circle>
+                <text class="pin-text" x="554" y="42">3</text>
+              </g>
+              <g class="hotspot-group" data-tour="desk" data-id="spotlight" tabindex="0" role="button" aria-label="Pin 4: Spotlight Search">
+                <circle class="pin-circle" cx="624" cy="154" r="14"></circle>
+                <text class="pin-text" x="624" y="154">4</text>
+              </g>
+              <g class="hotspot-group" data-tour="desk" data-id="dock" tabindex="0" role="button" aria-label="Pin 5: Bottom Dock">
+                <circle class="pin-circle" cx="340" cy="318" r="14"></circle>
+                <text class="pin-text" x="340" y="318">5</text>
+              </g>
+            </svg>
+            <div class="diagram-caption" data-i18n="deskDiagramCaption">Click numbers 1–5 on the desktop screen to explore how macOS Tahoe works.</div>
+          </div>
+
+          <div class="tour-detail-panel" aria-live="polite">
+            <div id="deskPills" class="tour-pills"></div>
+            <div id="deskDetailTitle" class="tour-detail-title"></div>
+            <div id="deskDetailWin" class="tour-detail-win"></div>
+            <p id="deskDetailBody" class="tour-detail-body"></p>
+            <div id="deskDetailTip" class="tour-detail-tip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 2: INTERACTIVE WINDOWS 11 -> MAC TRANSLATOR
+           ================================================================ -->
+      <section id="translator" class="guide-section" aria-labelledby="sec2Title">
+        <div class="section-header">
+          <h2 id="sec2Title" data-i18n="sec2Title">2. Windows 11 → Mac Translator</h2>
+          <p class="section-intro" data-i18n="sec2Intro">Think of what you used to do on your HP Windows 11 laptop, and see the exact Mac equivalent right beside it.</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div>
+            <strong data-i18n="bigRuleTitle">The #1 Difference to Remember: Closing vs. Quitting</strong>
+            <p data-i18n-html="bigRuleBody">On Windows, clicking the red <strong>×</strong> quits the whole program. On a Mac, the red circle only closes that one window—the app stays open in the background. To completely quit an app (like Word or Chrome), press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Q</kbd>.</p>
+          </div>
+        </div>
+
+        <div id="translatorFilters" class="filter-bar" role="group" aria-label="Filter translator by topic"></div>
+        <div id="translatorList" class="translator-list"></div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 3: INTERACTIVE MAC KEYBOARD COACH & RUSSIAN LAYOUT
+           ================================================================ -->
+      <section id="keyboard" class="guide-section" aria-labelledby="sec3Title">
+        <div class="section-header">
+          <h2 id="sec3Title" data-i18n="sec3Title">3. Interactive Mac Keyboard, Shortcuts &amp; Russian Typing</h2>
+          <p class="section-intro" data-i18n="sec3Intro">Click any everyday action below to light up the exact keys on your MacBook Pro keyboard. Rule of thumb: almost every Windows <kbd class="kbd-win">Ctrl</kbd> shortcut simply uses <kbd class="kbd-mac">⌘ Command</kbd> on Mac.</p>
+        </div>
+
+        <div id="shortcutButtons" class="shortcut-buttons" role="group" aria-label="Everyday shortcuts"></div>
+
+        <div id="keyboardReadout" class="keyboard-readout" aria-live="polite"></div>
+
+        <div class="keyboard-stage">
+          <svg viewBox="0 0 860 326" role="img" aria-label="Interactive MacBook Pro keyboard diagram highlighting shortcut keys">
+            <!-- Touch Bar & Esc & Touch ID Row -->
+            <g class="kb-key" data-key="esc"><rect x="10" y="10" width="64" height="32" rx="6"></rect><text x="42" y="30" text-anchor="middle">esc</text></g>
+            <g class="kb-key" data-key="touchbar"><rect x="82" y="10" width="688" height="32" rx="6"></rect><text x="426" y="30" text-anchor="middle">Touch Bar — Brightness (− / +)  ·  Mute  ·  Volume (− / +)</text></g>
+            <g class="kb-key" data-key="touchid"><rect x="778" y="10" width="72" height="32" rx="6"></rect><text x="814" y="30" text-anchor="middle">Touch ID</text></g>
+
+            <!-- Number Row -->
+            <g class="kb-key" data-key="tilde"><rect x="10" y="50" width="52" height="46" rx="6"></rect><text x="36" y="77" text-anchor="middle">` ~</text></g>
+            <g class="kb-key" data-key="1"><rect x="68" y="50" width="52" height="46" rx="6"></rect><text x="94" y="77" text-anchor="middle">1</text></g>
+            <g class="kb-key" data-key="2"><rect x="126" y="50" width="52" height="46" rx="6"></rect><text x="152" y="77" text-anchor="middle">2</text></g>
+            <g class="kb-key" data-key="3"><rect x="184" y="50" width="52" height="46" rx="6"></rect><text x="210" y="77" text-anchor="middle">3</text></g>
+            <g class="kb-key" data-key="4"><rect x="242" y="50" width="52" height="46" rx="6"></rect><text x="268" y="77" text-anchor="middle">4</text></g>
+            <g class="kb-key" data-key="5"><rect x="300" y="50" width="52" height="46" rx="6"></rect><text x="326" y="77" text-anchor="middle">5</text></g>
+            <g class="kb-key" data-key="6"><rect x="358" y="50" width="52" height="46" rx="6"></rect><text x="384" y="77" text-anchor="middle">6</text></g>
+            <g class="kb-key" data-key="7"><rect x="416" y="50" width="52" height="46" rx="6"></rect><text x="442" y="77" text-anchor="middle">7</text></g>
+            <g class="kb-key" data-key="8"><rect x="474" y="50" width="52" height="46" rx="6"></rect><text x="500" y="77" text-anchor="middle">8</text></g>
+            <g class="kb-key" data-key="9"><rect x="532" y="50" width="52" height="46" rx="6"></rect><text x="558" y="77" text-anchor="middle">9</text></g>
+            <g class="kb-key" data-key="0"><rect x="590" y="50" width="52" height="46" rx="6"></rect><text x="616" y="77" text-anchor="middle">0</text></g>
+            <g class="kb-key" data-key="minus"><rect x="648" y="50" width="52" height="46" rx="6"></rect><text x="674" y="77" text-anchor="middle">−</text></g>
+            <g class="kb-key" data-key="plus"><rect x="706" y="50" width="52" height="46" rx="6"></rect><text x="732" y="77" text-anchor="middle">+ =</text></g>
+            <g class="kb-key" data-key="delete"><rect x="764" y="50" width="86" height="46" rx="6"></rect><text x="807" y="77" text-anchor="middle">delete ⌫</text></g>
+
+            <!-- QWERTY Row -->
+            <g class="kb-key" data-key="tab"><rect x="10" y="102" width="80" height="46" rx="6"></rect><text x="50" y="129" text-anchor="middle">tab ⇥</text></g>
+            <g class="kb-key" data-key="q"><rect x="96" y="102" width="52" height="46" rx="6"></rect><text x="122" y="129" text-anchor="middle">Q</text></g>
+            <g class="kb-key" data-key="w"><rect x="154" y="102" width="52" height="46" rx="6"></rect><text x="180" y="129" text-anchor="middle">W</text></g>
+            <g class="kb-key" data-key="e"><rect x="212" y="102" width="52" height="46" rx="6"></rect><text x="238" y="129" text-anchor="middle">E</text></g>
+            <g class="kb-key" data-key="r"><rect x="270" y="102" width="52" height="46" rx="6"></rect><text x="296" y="129" text-anchor="middle">R</text></g>
+            <g class="kb-key" data-key="t"><rect x="328" y="102" width="52" height="46" rx="6"></rect><text x="354" y="129" text-anchor="middle">T</text></g>
+            <g class="kb-key" data-key="y"><rect x="386" y="102" width="52" height="46" rx="6"></rect><text x="412" y="129" text-anchor="middle">Y</text></g>
+            <g class="kb-key" data-key="u"><rect x="444" y="102" width="52" height="46" rx="6"></rect><text x="470" y="129" text-anchor="middle">U</text></g>
+            <g class="kb-key" data-key="i"><rect x="502" y="102" width="52" height="46" rx="6"></rect><text x="528" y="129" text-anchor="middle">I</text></g>
+            <g class="kb-key" data-key="o"><rect x="560" y="102" width="52" height="46" rx="6"></rect><text x="586" y="129" text-anchor="middle">O</text></g>
+            <g class="kb-key" data-key="p"><rect x="618" y="102" width="52" height="46" rx="6"></rect><text x="644" y="129" text-anchor="middle">P</text></g>
+            <g class="kb-key" data-key="["><rect x="676" y="102" width="52" height="46" rx="6"></rect><text x="702" y="129" text-anchor="middle">[</text></g>
+            <g class="kb-key" data-key="]"><rect x="734" y="102" width="52" height="46" rx="6"></rect><text x="760" y="129" text-anchor="middle">]</text></g>
+            <g class="kb-key" data-key="\"><rect x="792" y="102" width="58" height="46" rx="6"></rect><text x="821" y="129" text-anchor="middle">\</text></g>
+
+            <!-- ASDF Row -->
+            <g class="kb-key" data-key="caps"><rect x="10" y="154" width="96" height="46" rx="6"></rect><text x="58" y="181" text-anchor="middle">caps lock</text></g>
+            <g class="kb-key" data-key="a"><rect x="112" y="154" width="52" height="46" rx="6"></rect><text x="138" y="181" text-anchor="middle">A</text></g>
+            <g class="kb-key" data-key="s"><rect x="170" y="154" width="52" height="46" rx="6"></rect><text x="196" y="181" text-anchor="middle">S</text></g>
+            <g class="kb-key" data-key="d"><rect x="228" y="154" width="52" height="46" rx="6"></rect><text x="254" y="181" text-anchor="middle">D</text></g>
+            <g class="kb-key" data-key="f"><rect x="286" y="154" width="52" height="46" rx="6"></rect><text x="312" y="181" text-anchor="middle">F</text></g>
+            <g class="kb-key" data-key="g"><rect x="344" y="154" width="52" height="46" rx="6"></rect><text x="370" y="181" text-anchor="middle">G</text></g>
+            <g class="kb-key" data-key="h"><rect x="402" y="154" width="52" height="46" rx="6"></rect><text x="428" y="181" text-anchor="middle">H</text></g>
+            <g class="kb-key" data-key="j"><rect x="460" y="154" width="52" height="46" rx="6"></rect><text x="486" y="181" text-anchor="middle">J</text></g>
+            <g class="kb-key" data-key="k"><rect x="518" y="154" width="52" height="46" rx="6"></rect><text x="544" y="181" text-anchor="middle">K</text></g>
+            <g class="kb-key" data-key="l"><rect x="576" y="154" width="52" height="46" rx="6"></rect><text x="602" y="181" text-anchor="middle">L</text></g>
+            <g class="kb-key" data-key=";"><rect x="634" y="154" width="52" height="46" rx="6"></rect><text x="660" y="181" text-anchor="middle">;</text></g>
+            <g class="kb-key" data-key="'"><rect x="692" y="154" width="52" height="46" rx="6"></rect><text x="718" y="181" text-anchor="middle">'</text></g>
+            <g class="kb-key" data-key="return"><rect x="750" y="154" width="100" height="46" rx="6"></rect><text x="800" y="181" text-anchor="middle">return ↩</text></g>
+
+            <!-- ZXCV Row -->
+            <g class="kb-key" data-key="shift"><rect x="10" y="206" width="124" height="46" rx="6"></rect><text x="72" y="233" text-anchor="middle">shift ⇧</text></g>
+            <g class="kb-key" data-key="z"><rect x="140" y="206" width="52" height="46" rx="6"></rect><text x="166" y="233" text-anchor="middle">Z</text></g>
+            <g class="kb-key" data-key="x"><rect x="198" y="206" width="52" height="46" rx="6"></rect><text x="224" y="233" text-anchor="middle">X</text></g>
+            <g class="kb-key" data-key="c"><rect x="256" y="206" width="52" height="46" rx="6"></rect><text x="282" y="233" text-anchor="middle">C</text></g>
+            <g class="kb-key" data-key="v"><rect x="314" y="206" width="52" height="46" rx="6"></rect><text x="340" y="233" text-anchor="middle">V</text></g>
+            <g class="kb-key" data-key="b"><rect x="372" y="206" width="52" height="46" rx="6"></rect><text x="398" y="233" text-anchor="middle">B</text></g>
+            <g class="kb-key" data-key="n"><rect x="430" y="206" width="52" height="46" rx="6"></rect><text x="456" y="233" text-anchor="middle">N</text></g>
+            <g class="kb-key" data-key="m"><rect x="488" y="206" width="52" height="46" rx="6"></rect><text x="514" y="233" text-anchor="middle">M</text></g>
+            <g class="kb-key" data-key=","><rect x="546" y="206" width="52" height="46" rx="6"></rect><text x="572" y="233" text-anchor="middle">,</text></g>
+            <g class="kb-key" data-key="."><rect x="604" y="206" width="52" height="46" rx="6"></rect><text x="630" y="233" text-anchor="middle">.</text></g>
+            <g class="kb-key" data-key="/"><rect x="662" y="206" width="52" height="46" rx="6"></rect><text x="688" y="233" text-anchor="middle">/</text></g>
+            <g class="kb-key" data-key="shift-r"><rect x="720" y="206" width="130" height="46" rx="6"></rect><text x="785" y="233" text-anchor="middle">shift ⇧</text></g>
+
+            <!-- Bottom Modifier Row -->
+            <g class="kb-key" data-key="fn"><rect x="10" y="258" width="56" height="54" rx="6"></rect><text x="38" y="290" text-anchor="middle">fn</text></g>
+            <g class="kb-key" data-key="ctrl"><rect x="72" y="258" width="58" height="54" rx="6"></rect><text x="101" y="280" text-anchor="middle">⌃</text><text x="101" y="299" text-anchor="middle" font-size="9.5">control</text></g>
+            <g class="kb-key" data-key="opt"><rect x="136" y="258" width="58" height="54" rx="6"></rect><text x="165" y="280" text-anchor="middle">⌥</text><text x="165" y="299" text-anchor="middle" font-size="9.5">option</text></g>
+            <g class="kb-key" data-key="cmd"><rect x="200" y="258" width="76" height="54" rx="6"></rect><text x="238" y="280" text-anchor="middle" font-size="14">⌘</text><text x="238" y="299" text-anchor="middle" font-size="9.5">command</text></g>
+            <g class="kb-key" data-key="space"><rect x="282" y="258" width="268" height="54" rx="6"></rect><text x="416" y="290" text-anchor="middle">space</text></g>
+            <g class="kb-key" data-key="cmd-r"><rect x="556" y="258" width="76" height="54" rx="6"></rect><text x="594" y="280" text-anchor="middle" font-size="14">⌘</text><text x="594" y="299" text-anchor="middle" font-size="9.5">command</text></g>
+            <g class="kb-key" data-key="opt-r"><rect x="638" y="258" width="58" height="54" rx="6"></rect><text x="667" y="280" text-anchor="middle">⌥</text><text x="667" y="299" text-anchor="middle" font-size="9.5">option</text></g>
+            <g class="kb-key" data-key="arrows"><rect x="702" y="258" width="148" height="54" rx="6"></rect><text x="776" y="290" text-anchor="middle">←  ↑↓  →</text></g>
+          </svg>
+        </div>
+
+        <!-- Dedicated Russian Keyboard Layout Setup & Toggle Guide -->
+        <div id="russian-keyboard" class="panel">
+          <h3 data-i18n="ruKbTitle">How to Add a Russian Keyboard &amp; Switch Between English and Russian</h3>
+          <p data-i18n="ruKbIntro">You can type in Russian in Word, Mail, Messages, Chrome, or anywhere on your Mac, and switch back to English with one quick shortcut.</p>
+
+          <div class="two-col">
+            <div>
+              <h4 data-i18n="ruAddTitle">Step 1: Add Russian Once in System Settings</h4>
+              <ol class="step-list">
+                <li data-i18n-html="ruAdd1">Click the <strong> Apple menu</strong> (top-left corner) and open <strong>System Settings</strong>.</li>
+                <li data-i18n-html="ruAdd2">Scroll down the left sidebar and click <strong>Keyboard</strong>.</li>
+                <li data-i18n-html="ruAdd3">Under <strong>Text Input</strong>, click <strong>Edit…</strong> next to <em>Input Sources</em>.</li>
+                <li data-i18n-html="ruAdd4">Click the <strong>+</strong> button at the bottom-left and type <strong>Russian</strong>.</li>
+                <li data-i18n-html="ruAdd5">Choose <strong>Russian</strong> (classic Russian ЙЦУКЕН layout) <em>or</em> <strong>Russian – Phonetic</strong> (matches Russian sounds to English keys: A→А, D→Д, F→Ф), then click <strong>Add</strong>.</li>
+                <li data-i18n-html="ruAdd6">Make sure <strong>Show Input menu in menu bar</strong> is turned ON, then click <strong>Done</strong>.</li>
+              </ol>
+            </div>
+
+            <div>
+              <h4 data-i18n="ruSwitchTitle">Step 2: Switch Between English &amp; Russian Anytime</h4>
+              <ol class="step-list">
+                <li data-i18n-html="ruSwitch1"><strong>Keyboard shortcut:</strong> Press <kbd class="kbd-mac">⌃ Control</kbd> + <kbd class="kbd-mac">Space</kbd> to flip back and forth between English (ABC) and Russian.</li>
+                <li data-i18n-html="ruSwitch2"><strong>Mouse click option:</strong> Look in the top-right Menu Bar near the clock and click <strong>ABC</strong> or <strong>RU</strong> to pick your language.</li>
+                <li data-i18n-html="ruSwitch3"><strong>Optional one-key switch:</strong> In that same <em>Input Sources</em> settings window, you can turn on <strong>“Use the Caps Lock key to switch to and from ABC”</strong> if you want a single-key toggle.</li>
+              </ol>
+              <div class="callout callout-info">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <div data-i18n-html="ruIpadTip"><strong>On your iPad too:</strong> Go to <strong>Settings → General → Keyboard → Keyboards → Add New Keyboard → Russian</strong>. Tap the Globe icon on the on-screen keyboard to switch languages.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 4: FILES, FINDER, ONEDRIVE & GENERAL MAC OPERATIONS
+           ================================================================ -->
+      <section id="files" class="guide-section" aria-labelledby="sec4Title">
+        <div class="section-header">
+          <h2 id="sec4Title" data-i18n="sec4Title">4. Files, Finder, OneDrive &amp; Everyday Mac Operations</h2>
+          <p class="section-intro" data-i18n="sec4Intro">You use Microsoft OneDrive as your main filing cabinet—not iCloud Drive. Here is how to find every document quickly and handle daily Mac tasks with confidence.</p>
+        </div>
+
+        <div class="cloud-compare">
+          <div class="cloud-box cloud-box-primary">
+            <span class="cloud-tag cloud-tag-main" data-i18n="oneDriveBadge">Your Main Work Cloud</span>
+            <h3 data-i18n="oneDriveTitle">Microsoft OneDrive (Use This for All Work Files)</h3>
+            <p data-i18n="oneDriveDesc">Save all your Microsoft Word, Excel, PowerPoint, and PDF work documents inside your <strong>OneDrive</strong> folder. Anything you save here automatically appears on both your MacBook Pro and your iPad.</p>
+            <ul>
+              <li data-i18n-html="oneDrivePt1"><strong>Where to find it:</strong> Open <strong>Finder</strong> (blue smiley icon in Dock) and click <strong>OneDrive</strong> in the left sidebar—or click the blue cloud icon in the top-right Menu Bar.</li>
+              <li data-i18n-html="oneDrivePt2"><strong>Green checkmark icon:</strong> Saved directly on your MacBook and synced.</li>
+              <li data-i18n-html="oneDrivePt3"><strong>Small cloud outline icon:</strong> Safely stored online in OneDrive—just double-click to open it and it downloads in a second.</li>
+            </ul>
+          </div>
+
+          <div class="cloud-box">
+            <span class="cloud-tag cloud-tag-apple" data-i18n="icloudBadge">Automatic Apple Sync</span>
+            <h3 data-i18n="icloudTitle">iCloud (Quietly Links Your Apple Devices)</h3>
+            <p data-i18n="icloudDesc">You do not need to save Word or Excel files into iCloud Drive. iCloud simply runs quietly in the background to keep your Apple devices connected.</p>
+            <ul>
+              <li data-i18n-html="icloudPt1">Keeps your <strong>Contacts</strong>, <strong>Calendar</strong>, <strong>Notes</strong>, and <strong>Photos</strong> synced across Mac, iPad, and iPhone.</li>
+              <li data-i18n-html="icloudPt2">Powers <strong>Messages</strong>, <strong>FaceTime</strong>, <strong>Sidecar</strong>, and <strong>Universal Clipboard</strong>.</li>
+              <li data-i18n-html="icloudPt3"><strong>Golden Rule:</strong> Work files → <strong>OneDrive</strong>. Contacts, texts &amp; photos → handled automatically by Apple.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Visual Sync Flow SVG -->
+        <div class="sync-flow">
+          <h3 data-i18n="syncFlowTitle">How OneDrive Keeps Your MacBook Pro &amp; iPad in Sync</h3>
+          <svg viewBox="0 0 820 170" role="img" aria-label="Diagram showing MacBook Pro syncing files through Microsoft OneDrive cloud to iPad and back">
+            <!-- MacBook Box -->
+            <rect x="14" y="24" width="218" height="122" rx="12" fill="#FFFFFF" stroke="#134686" stroke-width="2"></rect>
+            <text x="123" y="56" fill="#134686" font-size="14" font-weight="700" text-anchor="middle" data-i18n="svgMacBoxTitle">MacBook Pro</text>
+            <text x="123" y="80" fill="#16181C" font-size="12" text-anchor="middle" data-i18n="svgMacBoxLine1">Edit in Word / Excel</text>
+            <text x="123" y="100" fill="#383E47" font-size="11.5" text-anchor="middle" data-i18n="svgMacBoxLine2">Saved in OneDrive folder</text>
+            <text x="123" y="124" fill="#114A34" font-size="11" font-weight="700" text-anchor="middle" data-i18n="svgMacBoxLine3">AutoSave: ON</text>
+
+            <!-- Left Arrow -->
+            <line x1="240" y1="74" x2="292" y2="74" stroke="#134686" stroke-width="2.5"></line>
+            <polygon points="292,68 304,74 292,80" fill="#134686"></polygon>
+            <line x1="304" y1="98" x2="252" y2="98" stroke="#114A34" stroke-width="2.5"></line>
+            <polygon points="252,92 240,98 252,104" fill="#114A34"></polygon>
+
+            <!-- OneDrive Center Cloud Box -->
+            <rect x="312" y="16" width="196" height="138" rx="14" fill="#E4EEF9" stroke="#134686" stroke-width="2.2"></rect>
+            <text x="410" y="54" fill="#134686" font-size="15" font-weight="700" text-anchor="middle">Microsoft OneDrive</text>
+            <text x="410" y="80" fill="#16181C" font-size="12" text-anchor="middle" data-i18n="svgCloudLine1">1 Master Copy of</text>
+            <text x="410" y="99" fill="#16181C" font-size="12" text-anchor="middle" data-i18n="svgCloudLine2">Every Document</text>
+            <text x="410" y="128" fill="#383E47" font-size="11" font-weight="600" text-anchor="middle" data-i18n="svgCloudLine3">Syncs over Wi-Fi in seconds</text>
+
+            <!-- Right Arrow -->
+            <line x1="516" y1="74" x2="568" y2="74" stroke="#134686" stroke-width="2.5"></line>
+            <polygon points="568,68 580,74 568,80" fill="#134686"></polygon>
+            <line x1="580" y1="98" x2="528" y2="98" stroke="#114A34" stroke-width="2.5"></line>
+            <polygon points="528,92 516,98 528,104" fill="#114A34"></polygon>
+
+            <!-- iPad Box -->
+            <rect x="588" y="24" width="218" height="122" rx="12" fill="#FFFFFF" stroke="#3B2266" stroke-width="2"></rect>
+            <text x="697" y="56" fill="#3B2266" font-size="14" font-weight="700" text-anchor="middle" data-i18n="svgIpadBoxTitle">Your iPad</text>
+            <text x="697" y="80" fill="#16181C" font-size="12" text-anchor="middle" data-i18n="svgIpadBoxLine1">Open in OneDrive / Word / Excel</text>
+            <text x="697" y="100" fill="#383E47" font-size="11.5" text-anchor="middle" data-i18n="svgIpadBoxLine2">Read or edit from the couch</text>
+            <text x="697" y="124" fill="#114A34" font-size="11" font-weight="700" text-anchor="middle" data-i18n="svgIpadBoxLine3">Changes appear back on Mac!</text>
+          </svg>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3 data-i18n="finderWinTitle">Make Finder Feel Like Windows File Explorer</h3>
+            <p data-i18n="finderWinIntro">Turn on these two hidden Finder bars once so you always see the exact folder path—just like Windows:</p>
+            <ol class="step-list">
+              <li data-i18n-html="finderStep1">Click the <strong>Finder</strong> icon (left end of the Dock).</li>
+              <li data-i18n-html="finderStep2">In the top Menu Bar, click <strong>View → Show Path Bar</strong> (shows your exact folder trail at the bottom).</li>
+              <li data-i18n-html="finderStep3">Click <strong>View → Show Status Bar</strong> (shows how many items are in the folder and free storage space).</li>
+              <li data-i18n-html="finderStep4">Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">2</kbd> for clean <strong>List View</strong> (like Windows Details view), or <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">1</kbd> for large Icons.</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="usbTitle">Plugging In &amp; Safely Ejecting USB Drives</h3>
+            <p data-i18n="usbIntro">Your MacBook Pro has 4 USB-C ports, so older rectangular USB flash drives plug in through a small USB-C adapter.</p>
+            <ol class="step-list">
+              <li data-i18n-html="usbStep1">Plug the USB-C adapter into any of the 4 ports, then plug in your flash drive.</li>
+              <li data-i18n-html="usbStep2">Open <strong>Finder</strong> and look under <strong>Locations</strong> in the left sidebar to open the drive.</li>
+              <li data-i18n-html="usbStep3"><strong>Before unplugging:</strong> Click the small <strong>⏏ Eject</strong> button right next to the drive’s name in Finder (or right-click the drive → <strong>Eject</strong>).</li>
+              <li data-i18n-html="usbStep4">Wait 2 seconds until the drive disappears from the sidebar, then gently unplug it.</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 data-i18n="genOpsTitle">General Everyday Mac Operations</h3>
+        <div class="two-col">
+          <div class="panel">
+            <h4 data-i18n="genFilesTitle">Working With Files &amp; Folders</h4>
+            <ul>
+              <li data-i18n-html="genFiles1"><strong>Rename a file:</strong> Click the file once, then press <kbd class="kbd-mac">Return</kbd> (on Mac, Return renames—it does <em>not</em> open the file!). Double-click to open.</li>
+              <li data-i18n-html="genFiles2"><strong>New folder:</strong> Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Shift</kbd> + <kbd class="kbd-mac">N</kbd>.</li>
+              <li data-i18n-html="genFiles3"><strong>Quick preview without opening:</strong> Click any photo, PDF, or Word doc once and tap <kbd class="kbd-mac">Spacebar</kbd> (press Spacebar again to close).</li>
+              <li data-i18n-html="genFiles4"><strong>Move a file (Cut &amp; Paste):</strong> Select file → <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">C</kbd>, go to new folder → press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">⌥ Option</kbd> + <kbd class="kbd-mac">V</kbd>.</li>
+              <li data-i18n-html="genFiles5"><strong>Delete a file:</strong> Select file → <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Delete</kbd>. To permanently empty Trash: right-click Trash in Dock → <strong>Empty Trash</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h4 data-i18n="genPowerTitle">Power, Sleep, Wi-Fi, Volume &amp; Charging</h4>
+            <ul>
+              <li data-i18n-html="genPower1"><strong>Sleep (End of Day):</strong> Just close the MacBook lid! You do not need to shut down every night.</li>
+              <li data-i18n-html="genPower2"><strong>Restart or Shut Down:</strong> Click <strong></strong> (top-left) → <strong>Restart…</strong> (good habit once a week) or <strong>Shut Down…</strong>.</li>
+              <li data-i18n-html="genPower3"><strong>Charging:</strong> Plug the USB-C power cable into <strong>any</strong> of the 4 ports on the left or right side.</li>
+              <li data-i18n-html="genPower4"><strong>Volume &amp; Brightness:</strong> Tap or slide the always-visible buttons on your <strong>Touch Bar</strong>.</li>
+              <li data-i18n-html="genPower5"><strong>Wi-Fi &amp; Bluetooth:</strong> Click the <strong>Control Center</strong> icon (two toggle sliders) in the top-right Menu Bar.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 5: DAILY WORK APPS & HP OFFICEJET PRO 8620 PRINTING
+           ================================================================ -->
+      <section id="apps" class="guide-section" aria-labelledby="sec5Title">
+        <div class="section-header">
+          <h2 id="sec5Title" data-i18n="sec5Title">5. Your Daily Work Apps &amp; Printing</h2>
+          <p class="section-intro" data-i18n="sec5Intro">Choose an app category below (or view all at once) for step-by-step instructions tailored to Microsoft 365, Zoom, FaceTime, Messages, browsers, PDFs, and your HP OfficeJet Pro 8620.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Daily work apps">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-app-tab="m365" data-i18n="tabM365">Microsoft 365 Suite</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-app-tab="calls" data-i18n="tabCalls">Zoom, FaceTime &amp; Messages</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-app-tab="web" data-i18n="tabWeb">Safari, Chrome &amp; Grammarly</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-app-tab="pdf" data-i18n="tabPdf">PDFs with Preview</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-app-tab="printer" data-i18n="tabPrinter">HP OfficeJet Pro 8620</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-app-tab="all" data-i18n="tabAll">Show All</button>
+        </div>
+
+        <!-- Tab 1: Microsoft 365 -->
+        <div class="tab-panel" data-app-panel="m365">
+          <div class="panel">
+            <h3 data-i18n="m365Title">Microsoft 365 Full Suite (Word, Excel, PowerPoint, Outlook &amp; OneDrive)</h3>
+            <p data-i18n="m365Intro">Your Microsoft 365 apps look and work nearly identically to Windows—with just two Mac habits to keep in mind:</p>
+            <div class="two-col">
+              <div>
+                <h4 data-i18n="m365SaveTitle">Saving &amp; Exporting Work Documents</h4>
+                <ol class="step-list">
+                  <li data-i18n-html="m365Step1"><strong>Look at the very top of your screen:</strong> In Word and Excel, menus like <strong>File, Edit, Insert, Format, Tools</strong> sit on the Mac’s top Menu Bar.</li>
+                  <li data-i18n-html="m365Step2"><strong>Keep AutoSave ON:</strong> When you open a document from <strong>OneDrive</strong>, the <em>AutoSave</em> switch at the top-left of the Word/Excel window turns ON automatically—so your changes save every few seconds and sync to your iPad.</li>
+                  <li data-i18n-html="m365Step3"><strong>Save a brand-new file:</strong> Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">S</kbd>, pick <strong>OneDrive</strong>, type a clear file name, and click <strong>Save</strong>.</li>
+                  <li data-i18n-html="m365Step4"><strong>Export as a PDF:</strong> Click <strong>File → Save As…</strong>, change <em>File Format</em> to <strong>PDF</strong>, and click <strong>Export</strong>.</li>
+                </ol>
+              </div>
+              <div>
+                <h4 data-i18n="m365ExcelTitle">Handy Word &amp; Excel Shortcuts on Mac</h4>
+                <ul>
+                  <li data-i18n-html="m365Key1"><strong>Save:</strong> <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">S</kbd> · <strong>Print:</strong> <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">P</kbd></li>
+                  <li data-i18n-html="m365Key2"><strong>Bold / Italic / Underline:</strong> <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">B</kbd>, <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">I</kbd>, <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">U</kbd></li>
+                  <li data-i18n-html="m365Key3"><strong>Excel — Jump to end of row/column:</strong> <kbd class="kbd-mac">⌘</kbd> + Arrow Key</li>
+                  <li data-i18n-html="m365Key4"><strong>Excel — Edit inside a cell:</strong> Double-click the cell (or press <kbd class="kbd-mac">⌃</kbd> + <kbd class="kbd-mac">U</kbd>).</li>
+                  <li data-i18n-html="m365Key5"><strong>Outlook / Apple Mail:</strong> Both work great—check whichever email icon is in your Dock; attachments save straight into your <strong>Downloads</strong> folder or right-click to save to <strong>OneDrive</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Zoom, FaceTime & Messages -->
+        <div class="tab-panel" data-app-panel="calls" hidden>
+          <div class="three-col">
+            <div class="panel">
+              <h3 data-i18n="zoomTitle">Zoom Video Meetings</h3>
+              <ol class="step-list">
+                <li data-i18n-html="zoomStep1"><strong>Join from an email link:</strong> Simply click the Zoom link—Safari or Chrome will ask <em>“Allow this page to open Zoom?”</em> Click <strong>Allow</strong>.</li>
+                <li data-i18n-html="zoomStep2"><strong>Join with a Meeting ID:</strong> Open the blue <strong>Zoom</strong> app → click <strong>Join</strong> → type the ID and passcode.</li>
+                <li data-i18n-html="zoomStep3"><strong>Check Mic &amp; Camera:</strong> Move your mouse to the bottom-left of the Zoom window to click <strong>Mute / Unmute</strong> and <strong>Start / Stop Video</strong>.</li>
+                <li data-i18n-html="zoomStep4"><strong>Leave meeting:</strong> Click the red <strong>Leave</strong> button at the bottom-right.</li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <h3 data-i18n="ftTitle">FaceTime Calls</h3>
+              <ol class="step-list">
+                <li data-i18n-html="ftStep1">Open the green <strong>FaceTime</strong> app from your Dock or Spotlight (<kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Space</kbd>).</li>
+                <li data-i18n-html="ftStep2">Click <strong>New FaceTime</strong> (or double-click a family member in your recent list).</li>
+                <li data-i18n-html="ftStep3">Type their name, phone number, or email, then click the green <strong>Video</strong> camera button (or phone icon for audio-only).</li>
+                <li data-i18n-html="ftStep4"><strong>Incoming calls:</strong> A banner pops up at the top-right—click green <strong>Accept</strong> to answer right on your MacBook!</li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <h3 data-i18n="msgTitle">Messages (Texts on Mac)</h3>
+              <ol class="step-list">
+                <li data-i18n-html="msgStep1">Open the green <strong>Messages</strong> speech-bubble app in your Dock.</li>
+                <li data-i18n-html="msgStep2">All your iPhone texts (blue Apple iMessages and green SMS texts) appear here—type with your full Mac keyboard and press <kbd class="kbd-mac">Return</kbd> to send.</li>
+                <li data-i18n-html="msgStep3"><strong>Send a file or photo:</strong> Drag any photo or PDF straight from Finder into the text box and press <kbd class="kbd-mac">Return</kbd>.</li>
+                <li data-i18n-html="msgStep4"><strong>New text:</strong> Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">N</kbd> and type the person’s name.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Safari, Chrome & Grammarly -->
+        <div class="tab-panel" data-app-panel="web" hidden>
+          <div class="two-col">
+            <div class="panel">
+              <h3 data-i18n="browserTitle">Safari vs. Google Chrome</h3>
+              <p data-i18n="browserIntro">You have both browsers installed. <strong>Safari</strong> is recommended for daily reading because it keeps your 2020 Intel MacBook Pro cooler and gives noticeably longer battery life. Use <strong>Chrome</strong> anytime a specific work website prefers it.</p>
+              <ul>
+                <li data-i18n-html="browserPt1"><strong>Make webpage text larger:</strong> Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">+</kbd> (smaller: <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">−</kbd>, normal size: <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">0</kbd>).</li>
+                <li data-i18n-html="browserPt2"><strong>New tab / Close tab:</strong> <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">T</kbd> opens a tab · <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">W</kbd> closes the current tab.</li>
+                <li data-i18n-html="browserPt3"><strong>Reopen an accidentally closed tab:</strong> <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Shift</kbd> + <kbd class="kbd-mac">T</kbd>.</li>
+                <li data-i18n-html="browserPt4"><strong>Where downloads go:</strong> Click the <strong>Downloads</strong> folder on the right side of the Dock (or open Finder → Downloads).</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3 data-i18n="grammarlyTitle">Grammarly &amp; Bookmarks</h3>
+              <ul>
+                <li data-i18n-html="grammarlyPt1"><strong>Grammarly:</strong> Already installed and works automatically as you type in Microsoft Word, Chrome, Safari, and Mail. Look for the green <strong>G</strong> circle near the corner of your text box to review spelling and grammar suggestions.</li>
+                <li data-i18n-html="grammarlyPt2"><strong>Save a favorite website (Bookmark):</strong> Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">D</kbd> while on the page and click <strong>Add / Done</strong>.</li>
+                <li data-i18n-html="grammarlyPt3"><strong>Show your Favorites Bar:</strong> In Safari or Chrome, press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Shift</kbd> + <kbd class="kbd-mac">B</kbd> so your favorite sites stay one click away.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: PDFs with Preview -->
+        <div class="tab-panel" data-app-panel="pdf" hidden>
+          <div class="panel">
+            <h3 data-i18n="pdfTitle">Reading, Filling &amp; Signing PDFs with Preview (Built-In &amp; Free)</h3>
+            <p data-i18n="pdfIntro">You do not need paid Adobe Acrobat software. Every Mac includes <strong>Preview</strong>, which opens PDFs instantly and lets you fill forms and sign documents.</p>
+            <div class="two-col">
+              <div>
+                <h4 data-i18n="pdfFillTitle">Fill Out Forms &amp; Highlight Text</h4>
+                <ol class="step-list">
+                  <li data-i18n-html="pdfStep1">Double-click any PDF file to open it in <strong>Preview</strong>.</li>
+                  <li data-i18n-html="pdfStep2">Click the <strong>Markup pen-tip icon</strong> in the top toolbar to reveal editing tools.</li>
+                  <li data-i18n-html="pdfStep3">Click the <strong>[A] Text tool</strong> to type your name, address, or date anywhere on a PDF form.</li>
+                  <li data-i18n-html="pdfStep4">Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">S</kbd> to save your filled PDF.</li>
+                </ol>
+              </div>
+              <div>
+                <h4 data-i18n="pdfSignTitle">Add Your Handwritten Signature</h4>
+                <ol class="step-list">
+                  <li data-i18n-html="pdfSign1">In the Preview Markup toolbar, click the <strong>Signature</strong> button (looks like a cursive line).</li>
+                  <li data-i18n-html="pdfSign2">Click <strong>Create Signature</strong> → choose <strong>iPhone</strong> (easiest: sign with your finger on your iPhone screen!) or <strong>Trackpad</strong>.</li>
+                  <li data-i18n-html="pdfSign3">Once saved, click your signature anytime to drop it onto a PDF, drag it onto the signature line, and save (<kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">S</kbd>).</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: HP OfficeJet Pro 8620 Printing -->
+        <div class="tab-panel" data-app-panel="printer" hidden>
+          <div class="panel">
+            <h3 data-i18n="hpTitle">Printing &amp; Scanning on Your HP OfficeJet Pro 8620</h3>
+            <p data-i18n="hpIntro">Your HP OfficeJet Pro 8620 supports Apple <strong>AirPrint</strong>, so it prints wirelessly from both your MacBook Pro and your iPad without needing complicated HP software.</p>
+            <div class="two-col">
+              <div>
+                <h4 data-i18n="hpPrintTitle">How to Print From Any App</h4>
+                <ol class="step-list">
+                  <li data-i18n-html="hpStep1">Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">P</kbd> (works in Word, Excel, Preview, Safari, Chrome, and Mail).</li>
+                  <li data-i18n-html="hpStep2">Check that <strong>Printer:</strong> at the top says <strong>HP OfficeJet Pro 8620</strong>.</li>
+                  <li data-i18n-html="hpStep3">Choose <strong>Copies</strong>, <strong>Pages</strong> (All or a range like 1–3), <strong>Black &amp; White</strong> (uncheck Color to save ink), and <strong>Double-Sided</strong> if you want two-sided printing.</li>
+                  <li data-i18n-html="hpStep4">Click the blue <strong>Print</strong> button.</li>
+                </ol>
+              </div>
+              <div>
+                <h4 data-i18n="hpScanTitle">Scanning Paper Documents</h4>
+                <ol class="step-list">
+                  <li data-i18n-html="hpScan1"><strong>Option A — Using your HP 8620 flatbed/feeder:</strong> Place paper on the HP 8620 → on Mac open <strong>System Settings → Printers &amp; Scanners → HP OfficeJet Pro 8620 → Open Scanner</strong> (or open the built-in <strong>Image Capture</strong> app via Spotlight).</li>
+                  <li data-i18n-html="hpScan2"><strong>Option B — Faster with your iPhone:</strong> Right-click inside any Finder folder (like OneDrive) → <strong>Import from iPhone → Scan Documents</strong>.</li>
+                  <li data-i18n-html="hpScan3"><strong>If the HP 8620 ever stops printing:</strong> Confirm the printer screen is awake and on the same Wi-Fi network as your MacBook. If a print job is stuck, click the small printer icon in the Dock and delete old stuck jobs, or power the HP 8620 off and back on.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 6: DEDICATED IPAD GUIDE
+           ================================================================ -->
+      <section id="ipad" class="guide-section" aria-labelledby="sec6Title">
+        <div class="section-header">
+          <h2 id="sec6Title" data-i18n="sec6Title">6. Your iPad Guide: Everyday Use &amp; Working With Your Mac</h2>
+          <p class="section-intro" data-i18n="sec6Intro">Your iPad works as a comfortable reading and editing tablet on its own—and doubles as a wireless second monitor right beside your MacBook Pro.</p>
+        </div>
+
+        <!-- Same Files on Mac & iPad Highlight -->
+        <div class="panel feature-block-ipad">
+          <h3 data-i18n="ipadSyncTitle">How to Open &amp; Edit the Exact Same Files on Your Mac and iPad</h3>
+          <p data-i18n="ipadSyncIntro">Because both your MacBook Pro and your iPad are signed into your Microsoft OneDrive account, you never need to email documents to yourself or carry a USB stick.</p>
+          <ol class="step-list">
+            <li data-i18n-html="ipadSync1"><strong>On your MacBook:</strong> Save or edit your Word or Excel file inside your <strong>OneDrive</strong> folder (make sure <em>AutoSave</em> is ON at the top-left).</li>
+            <li data-i18n-html="ipadSync2"><strong>On your iPad:</strong> Tap the blue <strong>OneDrive</strong> app (or open the <strong>Word</strong> / <strong>Excel</strong> app directly and tap <strong>Open → OneDrive</strong>).</li>
+            <li data-i18n-html="ipadSync3">Tap your document—it opens with the exact edits you just made on your MacBook!</li>
+            <li data-i18n-html="ipadSync4">Make any changes on your iPad. Word and Excel save automatically to OneDrive while you are on Wi-Fi.</li>
+            <li data-i18n-html="ipadSync5">When you return to your MacBook Pro, open that same file in OneDrive and all your iPad edits are already there.</li>
+          </ol>
+          <div class="callout callout-info">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div data-i18n-html="ipadSyncTip"><strong>Pro Tip for Smooth Syncing:</strong> Always open work files from <strong>OneDrive</strong> (not “On My iPad”). Give the iPad 2–3 seconds on Wi-Fi after finishing an edit before locking the screen so the final change uploads cleanly.</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3 data-i18n="sidecarTitle">Use Your iPad as a Wireless 2nd Screen (Sidecar)</h3>
+            <p data-i18n="sidecarIntro">Moving from a 17.3″ HP laptop to a 13″ MacBook Pro feels effortless when you place your iPad next to your MacBook as a second screen—great for keeping Excel on one screen and Word or email on the other.</p>
+            <ol class="step-list">
+              <li data-i18n-html="sidecarStep1">Keep both your MacBook Pro and iPad awake, nearby, and on the same Wi-Fi (with Bluetooth ON).</li>
+              <li data-i18n-html="sidecarStep2">On your MacBook, click <strong>Control Center</strong> (two toggle sliders at the top-right Menu Bar).</li>
+              <li data-i18n-html="sidecarStep3">Click <strong>Screen Mirroring</strong> (or <strong>Display</strong>) and select your <strong>iPad</strong>.</li>
+              <li data-i18n-html="sidecarStep4">Choose <strong>Use as Separate Display</strong> (so it extends your desktop instead of showing a duplicate).</li>
+              <li data-i18n-html="sidecarStep5">Drag any window slowly past the edge of your Mac screen—it glides right onto your iPad! Hover over a window’s green button and choose <strong>Move to iPad</strong> for a 1-click shortcut.</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="ipadAppsTitle">Zoom, FaceTime, Messages &amp; Printing on iPad</h3>
+            <ul>
+              <li data-i18n-html="ipadApp1"><strong>Print to HP OfficeJet Pro 8620 from iPad:</strong> In Safari, Mail, Photos, Word, or PDFs, tap the <strong>Share</strong> icon (square with upward arrow <strong>↑</strong>) → tap <strong>Print</strong> → select <strong>HP OfficeJet Pro 8620</strong> → tap <strong>Print</strong>.</li>
+              <li data-i18n-html="ipadApp2"><strong>Zoom &amp; FaceTime:</strong> Your iPad is wonderful for video calls on the table or couch—tap the <strong>Zoom</strong> or <strong>FaceTime</strong> icon and keep the front camera uncovered on the top edge.</li>
+              <li data-i18n-html="ipadApp3"><strong>Messages:</strong> Your iPhone texts appear automatically in the green <strong>Messages</strong> app on iPad too.</li>
+              <li data-i18n-html="ipadApp4"><strong>Make iPad text bigger:</strong> Open <strong>Settings → Display &amp; Brightness → Text Size</strong> and slide right for larger, easier-to-read lettering everywhere.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 data-i18n="ipadGesturesTitle">Everyday iPad Gestures &amp; Controls at a Glance</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="ipadTblAction">What You Want to Do</th>
+                <th data-i18n="ipadTblHow">How to Do It on iPad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="ipadG1A">Go back to the Home Screen</td>
+                <td data-i18n="ipadG1B">Swipe smoothly up from the thin bar at the very bottom edge (or press the Home button if your iPad has one).</td>
+              </tr>
+              <tr>
+                <td data-i18n="ipadG2A">Switch between open apps</td>
+                <td data-i18n="ipadG2B">Swipe up from the bottom edge and pause in the middle of the screen until app cards appear, then tap any app.</td>
+              </tr>
+              <tr>
+                <td data-i18n="ipadG3A">Close a misbehaving app</td>
+                <td data-i18n="ipadG3B">Open the App Switcher (above), then flick that app’s card upward off the screen.</td>
+              </tr>
+              <tr>
+                <td data-i18n="ipadG4A">Check Wi-Fi, Brightness &amp; Volume</td>
+                <td data-i18n="ipadG4B">Swipe down from the very top-right corner (over the battery icon) to open Control Center.</td>
+              </tr>
+              <tr>
+                <td data-i18n="ipadG5A">Search for any app or file</td>
+                <td data-i18n="ipadG5B">On the Home Screen, place a finger in the middle of the screen and pull gently downward to open Search.</td>
+              </tr>
+              <tr>
+                <td data-i18n="ipadG6A">Switch English / Russian typing</td>
+                <td data-i18n="ipadG6B">Tap the small Globe icon at the bottom-left of the on-screen keyboard.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 7: MACBOOK + IPAD + IPHONE TOGETHER (APPLE ECOSYSTEM)
+           ================================================================ -->
+      <section id="ecosystem" class="guide-section" aria-labelledby="sec7Title">
+        <div class="section-header">
+          <h2 id="sec7Title" data-i18n="sec7Title">7. MacBook + iPad + iPhone Working Together</h2>
+          <p class="section-intro" data-i18n="sec7Intro">Because all three Apple devices are already signed into your same Apple Account, they share files, clipboard items, scans, calls, and texts automatically.</p>
+        </div>
+
+        <div class="feature-split">
+          <div class="feature-block">
+            <h3 data-i18n="airdropTitle">AirDrop: Send Photos &amp; Files Wirelessly in Seconds</h3>
+            <p data-i18n="airdropIntro">No more emailing photos to yourself! Send anything between your iPhone, iPad, and MacBook instantly.</p>
+            <ol class="step-list">
+              <li data-i18n-html="airdrop1"><strong>From iPhone/iPad to Mac:</strong> Open a photo or document → tap <strong>Share (↑)</strong> → tap <strong>AirDrop</strong> → tap <strong>Felix’s MacBook Pro</strong>.</li>
+              <li data-i18n-html="airdrop2">It lands straight in your Mac’s <strong>Downloads</strong> folder (and a notification pops up at the top-right).</li>
+              <li data-i18n-html="airdrop3"><strong>From Mac to iPhone/iPad:</strong> Right-click any file in Finder → <strong>Share → AirDrop</strong> → click your iPhone or iPad.</li>
+            </ol>
+          </div>
+
+          <div class="feature-block">
+            <h3 data-i18n="clipTitle">Universal Clipboard: Copy on One, Paste on Another</h3>
+            <p data-i18n="clipIntro">Your Mac, iPad, and iPhone share one invisible clipboard whenever they are near each other on Wi-Fi.</p>
+            <ol class="step-list">
+              <li data-i18n-html="clip1">Copy a website link, confirmation number, address, or photo on your <strong>iPhone</strong> or <strong>iPad</strong>.</li>
+              <li data-i18n-html="clip2">Turn to your <strong>MacBook Pro</strong> and simply press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">V</kbd> in Word, Mail, or Safari.</li>
+              <li data-i18n-html="clip3">It works in reverse too: copy on your Mac (<kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">C</kbd>), then tap <strong>Paste</strong> on your iPad or iPhone!</li>
+            </ol>
+          </div>
+
+          <div class="feature-block">
+            <h3 data-i18n="scanTitle">Scan Paper Documents Directly With Your iPhone</h3>
+            <p data-i18n="scanIntro">Turn any letter, receipt, or form into a crisp PDF straight on your MacBook—without even walking to the printer.</p>
+            <ol class="step-list">
+              <li data-i18n-html="scan1">On your MacBook, open your <strong>OneDrive</strong> folder in Finder (or open Notes / Mail).</li>
+              <li data-i18n-html="scan2">Right-click empty space → choose <strong>Import from iPhone → Scan Documents</strong>.</li>
+              <li data-i18n-html="scan3">Your iPhone camera opens automatically—hold it over the paper, tap <strong>Save</strong>, and the clean PDF appears right inside your Mac folder!</li>
+            </ol>
+          </div>
+
+          <div class="feature-block">
+            <h3 data-i18n="handoffTitle">Handoff, Phone Calls &amp; Texts on Your Mac</h3>
+            <ul>
+              <li data-i18n-html="handoff1"><strong>Handoff:</strong> If you are reading a webpage or email on your iPhone or iPad, look at the left/right side of your Mac’s Dock—a small Safari or Mail icon with a tiny phone/tablet badge appears. Click it to continue on the bigger screen!</li>
+              <li data-i18n-html="handoff2"><strong>Answer Phone Calls on Mac:</strong> When your iPhone rings across the room, a call banner appears on your MacBook—click <strong>Accept</strong> to talk hands-free through your MacBook speakers and microphone.</li>
+              <li data-i18n-html="handoff3"><strong>Verification Codes:</strong> When a bank or website texts a 6-digit code to your iPhone, Safari automatically offers to fill it in for you on your Mac!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 8: DON'T PANIC TROUBLESHOOTING & SCAM SAFETY
+           ================================================================ -->
+      <section id="help" class="guide-section" aria-labelledby="sec8Title">
+        <div class="section-header">
+          <h2 id="sec8Title" data-i18n="sec8Title">8. “Don’t Panic” Troubleshooting &amp; Safety Center</h2>
+          <p class="section-intro" data-i18n="sec8Intro">Something frozen, missing, or acting strangely? Nothing is broken—click any situation below for a calm 3-step fix.</p>
+        </div>
+
+        <div class="accordion-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq1Q">An app is frozen or won’t respond (Mac version of Ctrl + Alt + Del)</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq1A1">Press <kbd class="kbd-mac">⌘ Command</kbd> + <kbd class="kbd-mac">⌥ Option</kbd> + <kbd class="kbd-mac">Esc</kbd> together (or click <strong> → Force Quit…</strong>).</li>
+                <li data-i18n-html="faq1A2">Click the frozen app’s name in the small list.</li>
+                <li data-i18n-html="faq1A3">Click the blue <strong>Force Quit</strong> button, wait 3 seconds, then reopen the app normally.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq2Q">I accidentally closed a website tab I needed</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq2A1">In Chrome or Safari, press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Shift</kbd> + <kbd class="kbd-mac">T</kbd>—your closed tab pops right back open!</li>
+                <li data-i18n-html="faq2A2">In Safari, <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Z</kbd> also immediately brings back the last closed tab.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq3Q">I saved or downloaded a file and can’t find it</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq3A1">Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Space</kbd> to open <strong>Spotlight</strong> and type any word from the file name (or words inside the document!).</li>
+                <li data-i18n-html="faq3A2">Check the <strong>Downloads</strong> folder (right side of the Dock) for files from email or websites.</li>
+                <li data-i18n-html="faq3A3">Open <strong>Finder → Recents</strong> or <strong>OneDrive</strong>, and check the <strong>Trash</strong> (right end of Dock)—right-click any item in Trash and choose <strong>Put Back</strong> to restore it.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq4Q">No sound, no Wi-Fi, or Bluetooth device won’t connect</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq4A1"><strong>Sound:</strong> Check your <strong>Touch Bar</strong> right side—make sure Mute is not active and slide Volume up. Click Control Center → Sound to confirm <em>MacBook Pro Speakers</em> is selected.</li>
+                <li data-i18n-html="faq4A2"><strong>Wi-Fi / Bluetooth:</strong> Click <strong>Control Center</strong> (top-right Menu Bar) → turn Wi-Fi or Bluetooth OFF for 5 seconds, then back ON.</li>
+                <li data-i18n-html="faq4A3"><strong>Still stubborn?</strong> Click <strong> → Restart…</strong>—a clean restart fixes 90% of temporary glitches.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq5Q">My HP OfficeJet Pro 8620 isn’t printing</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq5A1">Check that the printer screen is awake, has paper, and shows its blue Wi-Fi light ON.</li>
+                <li data-i18n-html="faq5A2">In the Print dialog (<kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">P</kbd>), confirm <strong>HP OfficeJet Pro 8620</strong> is chosen in the Printer dropdown.</li>
+                <li data-i18n-html="faq5A3">If jobs are paused, click the printer icon in the Dock and click <strong>Resume</strong> (or delete stuck jobs). If needed, turn the HP 8620 off for 15 seconds and turn it back on.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq6Q">My external mouse or trackpad scrolls the “opposite” direction</summary>
+            <div class="faq-body">
+              <ol class="step-list">
+                <li data-i18n-html="faq6A1">Click <strong> → System Settings</strong>.</li>
+                <li data-i18n-html="faq6A2">Click <strong>Mouse</strong> (or <strong>Trackpad → Scroll &amp; Zoom</strong>).</li>
+                <li data-i18n-html="faq6A3">Turn <strong>Natural Scrolling</strong> OFF if you want the scroll wheel to move the page just like Windows 11.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <!-- Scam & Pop-Up Safety Shield -->
+        <div class="panel">
+          <h3 data-i18n="scamTitle">Scam &amp; Fake Virus Pop-Up Safety Shield</h3>
+          <div class="scam-grid">
+            <div class="scam-mockup" aria-label="Example of a fake scam pop-up warning">
+              <div class="scam-mockup-bar">
+                <span data-i18n="scamMockBar">FAKE BROWSER AD — DO NOT CLICK</span>
+                <span>✕</span>
+              </div>
+              <div class="scam-mockup-body">
+                <div class="scam-stamp" data-i18n="scamStamp">100% FAKE / SCAM</div>
+                <p><strong data-i18n="scamMockHeadline">“CRITICAL ALERT! Your Mac has 4 viruses! Call Apple Support immediately or install Cleaner!”</strong></p>
+                <p data-i18n="scamMockNote">Scammers buy fake webpage pop-ups that beep or flash red to scare you into calling them or paying for fake antivirus software. Real Apple security NEVER shows pop-up warnings in Safari or Chrome.</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 data-i18n="scamRulesTitle">What to Do If You Ever See One (3 Calm Steps)</h4>
+              <ol class="step-list">
+                <li data-i18n-html="scamRule1"><strong>Never click any button inside the pop-up</strong> and <strong>never call</strong> any phone number shown on a webpage.</li>
+                <li data-i18n-html="scamRule2">Press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">W</kbd> to close that tab—or press <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">Q</kbd> to quit Safari/Chrome completely. (If it won’t quit, use Force Quit: <kbd class="kbd-mac">⌘</kbd> + <kbd class="kbd-mac">⌥</kbd> + <kbd class="kbd-mac">Esc</kbd>.)</li>
+                <li data-i18n-html="scamRule3"><strong>You are already protected:</strong> macOS Tahoe has Apple’s built-in security (XProtect) running silently every day. Never install Norton, McAfee, or MacKeeper from pop-ups.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simple Care Tips for 2020 Intel MacBook Pro -->
+        <div class="panel-tinted">
+          <h3 data-i18n="careTitle">Simple Care Tips for Your 2020 MacBook Pro</h3>
+          <ul>
+            <li data-i18n-html="care1"><strong>Keep it cool:</strong> Use your MacBook on a desk, table, or hard lap tray so the cooling vents along the back hinge can breathe freely (avoid resting it directly on thick blankets or pillows).</li>
+            <li data-i18n-html="care2"><strong>Weekly refresh:</strong> Click <strong> → Restart…</strong> about once a week to keep everything fast and smooth.</li>
+            <li data-i18n-html="care3"><strong>Safe updates only:</strong> Only install macOS updates inside <strong> → System Settings → General → Software Update</strong>—never from a website banner.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 9: PRINTABLE 1-PAGE DESK CHEAT SHEET
+           ================================================================ -->
+      <section id="cheatsheet" class="guide-section" aria-labelledby="sec9Title">
+        <div class="section-header">
+          <h2 id="sec9Title" data-i18n="sec9Title">9. Printable 1-Page Desk Cheat Sheet</h2>
+          <p class="section-intro" data-i18n="sec9Intro">Print this single page on your HP OfficeJet Pro 8620 and keep it right beside your MacBook Pro. It prints cleanly in whichever language (English or Russian) you have selected at the top right.</p>
+        </div>
+
+        <div class="no-print" style="margin-bottom: 20px;">
+          <button type="button" id="mainPrintBtn" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span data-i18n="printSheetBtn">Print This 1-Page Desk Cheat Sheet</span>
+          </button>
+        </div>
+
+        <div class="cheatsheet-preview">
+          <div class="cheatsheet-head">
+            <div>
+              <h3 data-i18n="csHeaderTitle">Felix’s MacBook Pro &amp; iPad Quick Reference</h3>
+              <div style="font-size: 0.9rem; color: var(--ink-secondary);" data-i18n="csHeaderSub">Windows 11 → macOS Tahoe · Keep Beside Your Laptop</div>
+            </div>
+            <div style="font-weight: 700; font-size: 0.9rem;" data-i18n="csHeaderRule">Golden Rule: Windows Ctrl = Mac ⌘ Command</div>
+          </div>
+
+          <div class="cheatsheet-grid">
+            <div>
+              <h4 data-i18n="csCol1Title">Top 15 Everyday Mac Shortcuts</h4>
+              <table class="cheat-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="csThAction">Action</th>
+                    <th data-i18n="csThMac">Mac Keys</th>
+                    <th data-i18n="csThWin">Old Windows</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td data-i18n="cs1">Copy</td><td><kbd>⌘</kbd> + <kbd>C</kbd></td><td>Ctrl + C</td></tr>
+                  <tr><td data-i18n="cs2">Paste</td><td><kbd>⌘</kbd> + <kbd>V</kbd></td><td>Ctrl + V</td></tr>
+                  <tr><td data-i18n="cs3">Cut text</td><td><kbd>⌘</kbd> + <kbd>X</kbd></td><td>Ctrl + X</td></tr>
+                  <tr><td data-i18n="cs4">Move file (Finder)</td><td><kbd>⌘</kbd>+<kbd>C</kbd> → <kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>V</kbd></td><td>Ctrl+X → Ctrl+V</td></tr>
+                  <tr><td data-i18n="cs5">Undo</td><td><kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Ctrl + Z</td></tr>
+                  <tr><td data-i18n="cs6">Save document</td><td><kbd>⌘</kbd> + <kbd>S</kbd></td><td>Ctrl + S</td></tr>
+                  <tr><td data-i18n="cs7">Print (HP 8620)</td><td><kbd>⌘</kbd> + <kbd>P</kbd></td><td>Ctrl + P</td></tr>
+                  <tr><td data-i18n="cs8">Find on page</td><td><kbd>⌘</kbd> + <kbd>F</kbd></td><td>Ctrl + F</td></tr>
+                  <tr><td data-i18n="cs9">Search Mac (Spotlight)</td><td><kbd>⌘</kbd> + <kbd>Space</kbd></td><td>Win Key</td></tr>
+                  <tr><td data-i18n="cs10">Switch open apps</td><td><kbd>⌘</kbd> + <kbd>Tab</kbd></td><td>Alt + Tab</td></tr>
+                  <tr><td data-i18n="cs11">Close window / tab</td><td><kbd>⌘</kbd> + <kbd>W</kbd></td><td>Ctrl + W</td></tr>
+                  <tr><td data-i18n="cs12">Quit app completely</td><td><kbd>⌘</kbd> + <kbd>Q</kbd></td><td>Red × / Alt+F4</td></tr>
+                  <tr><td data-i18n="cs13">Reopen closed web tab</td><td><kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>T</kbd></td><td>Ctrl+Shift+T</td></tr>
+                  <tr><td data-i18n="cs14">Forward Delete</td><td><kbd>Fn</kbd> + <kbd>Delete</kbd></td><td>Del key</td></tr>
+                  <tr><td data-i18n="cs15">Switch EN ↔ RU</td><td><kbd>⌃</kbd> + <kbd>Space</kbd></td><td>Win + Space</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <h4 data-i18n="csCol2Title">Windows 11 → Mac Quick Map</h4>
+              <table class="cheat-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="csThOld">Windows 11</th>
+                    <th data-i18n="csThNew">MacBook Pro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td data-i18n="cm1A">File Explorer</td><td data-i18n="cm1B">Finder (blue face in Dock)</td></tr>
+                  <tr><td data-i18n="cm2A">Taskbar</td><td data-i18n="cm2B">Dock (bottom of screen)</td></tr>
+                  <tr><td data-i18n="cm3A">Windows Settings</td><td data-i18n="cm3B"> → System Settings</td></tr>
+                  <tr><td data-i18n="cm4A">Rename file (F2)</td><td data-i18n="cm4B">Click file → press Return</td></tr>
+                  <tr><td data-i18n="cm5A">Screenshot (Snip)</td><td data-i18n="cm5B">⌘ + Shift + 4 (drag area)</td></tr>
+                  <tr><td data-i18n="cm6A">Zoom webpage text</td><td data-i18n="cm6B">⌘ + Plus / ⌘ + Minus</td></tr>
+                </tbody>
+              </table>
+
+              <div class="cheat-box">
+                <h4 data-i18n="csBox1Title">OneDrive &amp; iPad Sync</h4>
+                <div data-i18n="csBox1Body">Save all Word &amp; Excel files in OneDrive (AutoSave ON). Open OneDrive on your iPad to edit the exact same file. For a 2nd wireless screen: Control Center → Screen Mirroring → iPad.</div>
+              </div>
+
+              <div class="cheat-box">
+                <h4 data-i18n="csBox2Title">Don’t Panic Emergency Fixes</h4>
+                <div data-i18n-html="csBox2Body"><strong>Frozen app:</strong> Press <kbd>⌘</kbd> + <kbd>⌥</kbd> + <kbd>Esc</kbd> → Force Quit.<br><strong>Fake virus pop-up:</strong> Never click or call! Press <kbd>⌘</kbd> + <kbd>Q</kbd> to quit browser.<br><strong>Lost file:</strong> Press <kbd>⌘</kbd> + <kbd>Space</kbd> and type the name, or check Trash / Downloads.</div>
+              </div>
+
+              <div class="cheat-box">
+                <h4 data-i18n="csBox3Title">Hardware Reminders</h4>
+                <div data-i18n="csBox3Body">Charge in any of the 4 USB-C ports · Always click Eject (⏏) before unplugging USB drives · Rest finger on top-right Touch ID button to unlock.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span data-i18n="footerNote">Made with care for Felix — bookmark this page on your MacBook Pro and iPad for instant access anytime.</span>
+        <button type="button" id="lockGuideBtn" class="btn btn-secondary" data-i18n="lockBtn">Lock Guide (Require PIN)</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./translations.js"></script>
+  <script src="./guide.js"></script>
+</body>
+</html>
