@@ -21,10 +21,10 @@ I work where consumer hardware breaks, gets stocked, and gets rebuilt — and I 
 
 | Repository | Focus | Current Status |
 |---|---|---|
-| **[hardware-verification-reports](https://github.com/TONKATHEMAXIMALIST/hardware-verification-reports)** | Component characterization reports, raw bench CSV datasets, QA templates & Jan 2027 oscilloscope bring-up plans | **CCR-001 Rev A: PASS 6/6** (5-pin salvaged switch); Jan 2027 Hantek DSO2D15 labs queued |
-| **[tini-hardware-docs](https://github.com/TONKATHEMAXIMALIST/tini-hardware-docs)** | Five-board Rev2 KiCad documentation, 3D renders, Architecture Decision Records & 12-stage prototype log for **TINI** | **Rev2 `01_Power`, 6-layer `02_Motherboard`, & `03_Daughterboard`**: 0 DRC errors, 0 warnings, simulations complete (not yet fabricated) |
-| **[tims-wind-synth-spec](https://github.com/TONKATHEMAXIMALIST/tims-wind-synth-spec)** | System architecture, **17 measurable performance requirements & test methods**, power/pinout specs & sensor tradeoffs for **TIMS** | 9 physical prototypes built; 4-board 2-layer Teensy 4.1 Mk.1 architecture & BOM complete; KiCad layout queued |
-| **[TONKATHEMAXIMALIST](https://github.com/TONKATHEMAXIMALIST/TONKATHEMAXIMALIST)** | Source for **[www.rizvanovcreation.com](https://www.rizvanovcreation.com/engineering/)** and the read-only **Artist Diagnostic Suite** Guest Demo | Live on GitHub Pages |
+| **[hardware-verification-reports](https://github.com/anthony-rizvanov/hardware-verification-reports)** | Component characterization reports, raw bench CSV datasets, QA templates & Jan 2027 oscilloscope bring-up plans | **CCR-001 Rev A: PASS 6/6** (5-pin salvaged switch); Jan 2027 Hantek DSO2D15 labs queued |
+| **[tini-hardware-docs](https://github.com/anthony-rizvanov/tini-hardware-docs)** | Five-board Rev2 KiCad documentation, 3D renders, Architecture Decision Records & 12-stage prototype log for **TINI** | **Rev2 `01_Power`, 6-layer `02_Motherboard`, & `03_Daughterboard`**: 0 DRC errors, 0 warnings, simulations complete (not yet fabricated) |
+| **[tims-wind-synth-spec](https://github.com/anthony-rizvanov/tims-wind-synth-spec)** | System architecture, **17 measurable performance requirements & test methods**, power/pinout specs & sensor tradeoffs for **TIMS** | 9 physical prototypes built; 4-board 2-layer Teensy 4.1 Mk.1 architecture & BOM complete; KiCad layout queued |
+| **[anthony-rizvanov](https://github.com/anthony-rizvanov/anthony-rizvanov)** | Source for **[www.rizvanovcreation.com](https://www.rizvanovcreation.com/engineering/)** and the read-only **Artist Diagnostic Suite** Guest Demo | Live on GitHub Pages |
 
 ---
 
